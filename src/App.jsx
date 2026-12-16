@@ -111,6 +111,7 @@ export default function App(){
   const [lb,setLb]=useState(null);
   const [fLb,setFLb]=useState(null);
   const [ticketsOpen,setTicketsOpen]=useState(false);
+  const [photosOpen,setPhotosOpen]=useState(false);
   const [bookStep,setBookStep]=useState(null);
   const [svc,setSvc]=useState("");
   const ticketsRef=useRef(null);
@@ -514,20 +515,6 @@ export default function App(){
         </div>
       </section>
 
-      {/* SURFACE BLOCK MONDAY */}
-      <section id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center"}}>
-        <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
-        <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
-          <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
-          <h2 style={{fontSize:"clamp(36px,7vw,76px)",marginBottom:10,lineHeight:0.9}}>SURFACE BLOCK MONDAY</h2>
-          <p style={{fontSize:18,color:"rgba(255,255,255,0.85)",marginBottom:8,fontWeight:600}}>The biggest Monday nightlife in Abuja</p>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",marginBottom:8}}>Entertainment &middot; Music &middot; Vibes &middot; Networking &middot; Games</p>
-          <p style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginBottom:4,fontWeight:700}}>🎤 MC Surface &nbsp;&nbsp; 🎧 DJ Emmy</p>
-          <p style={{fontSize:13,color:"rgba(255,255,255,0.6)",marginBottom:200}}>📍 De Fun Villa Garden, Behind Nizamiye Hospital, Abuja</p>
-          <a href="tel:+2348036623078" style={{display:"inline-block",background:"#FFD600",color:"#171310",padding:"16px 36px",borderRadius:4,fontWeight:900,fontSize:17,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>📞 Reserve a Table: +234 803 662 3078</a>
-        </div>
-      </section>
-
       {/* SERVICES */}
       <section id="services" style={{padding:"88px 24px",background:"#fff"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
@@ -579,14 +566,27 @@ export default function App(){
                 <a href="/funtime-giveaway-flyer.jpg" target="_blank" rel="noopener noreferrer" style={{display:"block"}}>
                   <img src="/funtime-giveaway-flyer.jpg" alt="MC Surface Funtime and Giveaway flyer: Friday 25 December, 11AM, Old Karmo Play Ground" loading="lazy" style={{width:"100%",height:"auto",display:"block"}}/>
                 </a>
-                <div style={{padding:"20px 14px 22px"}}>
-                  <p style={{fontSize:12,letterSpacing:3,textTransform:"uppercase",color:"#8C7A5C",fontWeight:800,textAlign:"center",margin:"0 0 12px"}}>Foundation in Action &middot; Tap a photo</p>
-                  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))",gap:8}}>
-                    {IH.map((img,i)=>(
-                      <button key={i} type="button" aria-label={"View foundation photo "+(i+1)} onClick={()=>setFLb(i)} style={{padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:8,overflow:"hidden",aspectRatio:"1/1"}}>
-                        <img src={img} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
-                      </button>
-                    ))}
+                <div style={{padding:"0 14px 16px"}}>
+                  <div style={{borderRadius:12,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
+                    <button type="button" aria-expanded={photosOpen} aria-controls="foundation-photos-panel" onClick={()=>setPhotosOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:12,background:"#171310",border:"none",cursor:"pointer",padding:"18px 20px",textAlign:"left"}}>
+                      <span>
+                        <span style={{display:"block",fontSize:11,letterSpacing:3,color:"#D4A017",fontWeight:700,textTransform:"uppercase",marginBottom:4}}>Foundation in Action</span>
+                        <span style={{display:"block",fontFamily:"Anton,Impact,sans-serif",fontSize:"clamp(22px,3.5vw,28px)",color:"#fff",lineHeight:1.1}}>Past Foundation Pictures</span>
+                        <span style={{display:"block",fontSize:13,color:"#E8B93D",fontWeight:700,marginTop:6}}>{photosOpen?"Click to hide":"Click to view photos"}</span>
+                      </span>
+                      <span aria-hidden="true" style={{fontSize:22,color:"#E8B93D",flexShrink:0,transition:"transform 0.25s",transform:photosOpen?"rotate(180deg)":"none"}}>&#9660;</span>
+                    </button>
+                    {photosOpen&&(
+                      <div id="foundation-photos-panel" style={{padding:14}}>
+                        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))",gap:8}}>
+                          {IH.map((img,i)=>(
+                            <button key={i} type="button" aria-label={"View foundation photo "+(i+1)} onClick={()=>setFLb(i)} style={{padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:8,overflow:"hidden",aspectRatio:"1/1"}}>
+                              <img src={img} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -711,6 +711,20 @@ export default function App(){
                 </div>
               </div>
             )}
+          </div>
+
+          {/* SURFACE BLOCK MONDAY */}
+          <div id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center",borderRadius:16,overflow:"hidden",marginBottom:56,scrollMarginTop:90}}>
+        <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
+        <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
+          <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
+          <h2 style={{fontSize:"clamp(36px,7vw,76px)",marginBottom:10,lineHeight:0.9}}>SURFACE BLOCK MONDAY</h2>
+          <p style={{fontSize:18,color:"rgba(255,255,255,0.85)",marginBottom:8,fontWeight:600}}>The biggest Monday nightlife in Abuja</p>
+          <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",marginBottom:8}}>Entertainment &middot; Music &middot; Vibes &middot; Networking &middot; Games</p>
+          <p style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginBottom:4,fontWeight:700}}>🎤 MC Surface &nbsp;&nbsp; 🎧 DJ Emmy</p>
+          <p style={{fontSize:13,color:"rgba(255,255,255,0.6)",marginBottom:200}}>📍 De Fun Villa Garden, Behind Nizamiye Hospital, Abuja</p>
+          <a href="tel:+2348036623078" style={{display:"inline-block",background:"#FFD600",color:"#171310",padding:"16px 36px",borderRadius:4,fontWeight:900,fontSize:17,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>📞 Reserve a Table: +234 803 662 3078</a>
+        </div>
           </div>
 
           {fLb!==null&&(
