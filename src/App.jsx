@@ -626,6 +626,39 @@ export default function App(){
             </div>
           </div>
 
+          {/* Upcoming foundation event */}
+          <div style={{background:"#171310",borderRadius:16,overflow:"hidden",marginBottom:56,border:"2px solid #D4A017"}}>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",alignItems:"stretch"}}>
+              <a href="/funtime-giveaway-flyer.jpg" target="_blank" rel="noopener noreferrer" style={{display:"block",background:"#F2EFE6"}}>
+                <img src="/funtime-giveaway-flyer.jpg" alt="MC Surface Funtime and Giveaway flyer: Friday 25 December, 11AM, Old Karmo Play Ground" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+              </a>
+              <div style={{padding:"36px 30px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
+                <span style={{alignSelf:"flex-start",background:"#CC1B1B",color:"#fff",fontSize:12,fontWeight:800,letterSpacing:2,textTransform:"uppercase",padding:"6px 12px",borderRadius:4,marginBottom:16}}>Upcoming Foundation Event</span>
+                <h3 style={{fontSize:"clamp(28px,4.5vw,44px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",lineHeight:1.1,marginBottom:14}}>MC Surface <span style={{color:"#E8B93D"}}>Funtime &amp; Giveaway</span></h3>
+                <p style={{fontSize:16,color:"#C9BBA3",lineHeight:1.75,marginBottom:20}}>Come let&rsquo;s celebrate the season! A Christmas day of fun for the children of the community, with games, dancing, lots of gifts and a visit from Santa Claus.</p>
+                <div style={{display:"grid",gap:12,marginBottom:22}}>
+                  {[["📅","Friday, 25 December 2026"],["🕚","11:00 AM"],["📍","Old Karmo Play Ground"]].map(([ic,t])=>(
+                    <div key={t} style={{display:"flex",alignItems:"center",gap:12,color:"#fff",fontSize:17,fontWeight:700}}>
+                      <span style={{fontSize:22}}>{ic}</span>{t}
+                    </div>
+                  ))}
+                </div>
+                <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:24}}>
+                  {["Games","Dance","Lots of Gifts","Santa Claus"].map(t=>(
+                    <span key={t} style={{background:"rgba(212,160,23,0.15)",border:"1px solid #D4A017",color:"#E8B93D",fontSize:13,fontWeight:700,padding:"6px 14px",borderRadius:20}}>{t}</span>
+                  ))}
+                </div>
+                <div style={{background:"rgba(255,255,255,0.06)",borderRadius:10,padding:"16px 18px",marginBottom:22}}>
+                  <p style={{margin:0,fontSize:14,color:"#C9BBA3",lineHeight:1.7}}>Want to support? We welcome donations of food stuff, school items or cash. Please call <a href="tel:+2348038543138" style={{color:"#E8B93D",fontWeight:800}}>08038543138</a>.</p>
+                </div>
+                <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+                  <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate Cash</button>
+                  <a href="tel:+2348038543138" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"11px 28px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase"}}>Call to Donate Items</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Vision & Mission */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:56}}>
             <div style={{background:"#171310",borderRadius:12,padding:"28px 24px",borderTop:"4px solid #D4A017"}}>
