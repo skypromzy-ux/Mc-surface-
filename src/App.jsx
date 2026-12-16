@@ -109,6 +109,8 @@ export default function App(){
   const [payError,setPayError]=useState("");
   const [txRef,setTxRef]=useState("");
   const [lb,setLb]=useState(null);
+  const [fLb,setFLb]=useState(null);
+  const [ticketsOpen,setTicketsOpen]=useState(false);
   const [bookStep,setBookStep]=useState(null);
   const [svc,setSvc]=useState("");
   const ticketsRef=useRef(null);
@@ -128,6 +130,34 @@ export default function App(){
       ticketsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});
     }
   },[step]);
+
+  // Every "Tickets" link on the page now points at the collapsible
+  // Comedy Junction card in the Foundation section: open it, then scroll to it.
+  useEffect(()=>{
+    const openTix=()=>{
+      setTicketsOpen(true);
+      setTimeout(()=>ticketsRef.current?.scrollIntoView({behavior:"smooth",block:"start"}),60);
+    };
+    const onClick=(e)=>{
+      const a=e.target&&e.target.closest?e.target.closest('a[href="#tickets"]'):null;
+      if(a){e.preventDefault();openTix();}
+    };
+    document.addEventListener("click",onClick);
+    if(window.location.hash==="#tickets")openTix();
+    return()=>document.removeEventListener("click",onClick);
+  },[]);
+
+  // Keyboard controls for the foundation photo viewer.
+  useEffect(()=>{
+    if(fLb===null)return;
+    const onKey=(e)=>{
+      if(e.key==="Escape")setFLb(null);
+      else if(e.key==="ArrowRight")setFLb(i=>(i+1)%IH.length);
+      else if(e.key==="ArrowLeft")setFLb(i=>(i+IH.length-1)%IH.length);
+    };
+    window.addEventListener("keydown",onKey);
+    return()=>window.removeEventListener("keydown",onKey);
+  },[fLb]);
 
   const chg=(id,d)=>setQtys(p=>({...p,[id]:Math.max(0,p[id]+d)}));
   const sel=TICKETS.filter(t=>qtys[t.id]>0);
@@ -484,9 +514,122 @@ export default function App(){
         </div>
       </section>
 
-      {/* TICKETS */}
-      <section id="tickets" ref={ticketsRef} style={{background:"#F7F1E4",padding:"88px 24px"}}>
+      {/* SURFACE BLOCK MONDAY */}
+      <section id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center"}}>
+        <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
+        <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
+          <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
+          <h2 style={{fontSize:"clamp(36px,7vw,76px)",marginBottom:10,lineHeight:0.9}}>SURFACE BLOCK MONDAY</h2>
+          <p style={{fontSize:18,color:"rgba(255,255,255,0.85)",marginBottom:8,fontWeight:600}}>The biggest Monday nightlife in Abuja</p>
+          <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",marginBottom:8}}>Entertainment &middot; Music &middot; Vibes &middot; Networking &middot; Games</p>
+          <p style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginBottom:4,fontWeight:700}}>🎤 MC Surface &nbsp;&nbsp; 🎧 DJ Emmy</p>
+          <p style={{fontSize:13,color:"rgba(255,255,255,0.6)",marginBottom:200}}>📍 De Fun Villa Garden, Behind Nizamiye Hospital, Abuja</p>
+          <a href="tel:+2348036623078" style={{display:"inline-block",background:"#FFD600",color:"#171310",padding:"16px 36px",borderRadius:4,fontWeight:900,fontSize:17,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>📞 Reserve a Table: +234 803 662 3078</a>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" style={{padding:"88px 24px",background:"#fff"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:48}}>
+            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>What I Do</p>
+            <h2 style={{fontSize:"clamp(32px,5vw,52px)"}}>Services</h2>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:24}}>
+            {[
+              {emoji:"🎤",title:"Stand-Up Comedy",desc:"Hilarious stand-up performances that keep audiences in stitches from start to finish."},
+              {emoji:"🎉",title:"Event Hosting (MC)",desc:"Spontaneous, charismatic MC services for events of all sizes across Nigeria."},
+              {emoji:"💼",title:"Corporate Events",desc:"Professional hosting for corporate dinners, product launches, and brand activations."},
+              {emoji:"🌟",title:"Brand Appearances",desc:"Engage your audience with a personality that leaves lasting impressions."},
+              {emoji:"🎬",title:"Show Production",desc:"Full-package show production and event packaging from concept to execution."},
+              {emoji:"📋",title:"General Event Planning",desc:"End-to-end event planning and coordination for memorable experiences."},
+            ].map(s=>(
+              <div key={s.title} className="ch" style={{background:"linear-gradient(155deg,#241F19,#171310)",borderRadius:12,padding:"28px 24px",borderLeft:"4px solid #D4A017",transition:"all 0.2s",boxShadow:"0 10px 28px -6px rgba(0,0,0,0.5)"}}>
+                <div style={{fontSize:32,marginBottom:12}}>{s.emoji}</div>
+                <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",marginBottom:8,color:"#fff"}}>{s.title}</h3>
+                <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HUMANITARIAN */}
+      <section id="humanitarian" style={{padding:"88px 24px",background:"#fff"}}>
+        <div style={{maxWidth:1100,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:56}}>
+            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Giving Back</p>
+            <h2 style={{fontSize:"clamp(32px,5vw,52px)",marginBottom:16}}>Surface Concept Foundation</h2>
+            <p style={{fontSize:18,color:"#D4A017",fontWeight:700,fontStyle:"italic",marginBottom:20}}>"Restoring Hope. Inspiring Dreams. Transforming Lives."</p>
+            <p style={{fontSize:16,color:"#4A4038",maxWidth:720,margin:"0 auto",lineHeight:1.8}}>Children are the heartbeat of every nation. Surface Concept Foundation is a non-governmental organization dedicated to improving the lives of children by providing support, creating opportunities, and restoring hope where it is needed most.</p>
+            <div style={{display:"flex",gap:36,flexWrap:"wrap",justifyContent:"center",marginTop:32}}>
+              {[["10K+","Lives Touched"],["200+","Communities Reached"],["5+","Years of Impact"]].map(([n,l])=>(
+                <div key={l} style={{borderLeft:"3px solid #D4A017",paddingLeft:14,textAlign:"left"}}>
+                  <div style={{fontSize:30,fontWeight:900,fontFamily:"Anton,Impact,sans-serif",color:"#171310"}}>{n}</div>
+                  <div style={{fontSize:12,color:"#8C7A5C",textTransform:"uppercase",letterSpacing:1}}>{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Upcoming foundation event */}
+          <div style={{background:"#171310",borderRadius:16,overflow:"hidden",marginBottom:56,border:"2px solid #D4A017"}}>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",alignItems:"stretch"}}>
+              <div style={{background:"#F2EFE6",display:"flex",flexDirection:"column"}}>
+                <a href="/funtime-giveaway-flyer.jpg" target="_blank" rel="noopener noreferrer" style={{display:"block"}}>
+                  <img src="/funtime-giveaway-flyer.jpg" alt="MC Surface Funtime and Giveaway flyer: Friday 25 December, 11AM, Old Karmo Play Ground" loading="lazy" style={{width:"100%",height:"auto",display:"block"}}/>
+                </a>
+                <div style={{padding:"20px 14px 22px"}}>
+                  <p style={{fontSize:12,letterSpacing:3,textTransform:"uppercase",color:"#8C7A5C",fontWeight:800,textAlign:"center",margin:"0 0 12px"}}>Foundation in Action &middot; Tap a photo</p>
+                  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))",gap:8}}>
+                    {IH.map((img,i)=>(
+                      <button key={i} type="button" aria-label={"View foundation photo "+(i+1)} onClick={()=>setFLb(i)} style={{padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:8,overflow:"hidden",aspectRatio:"1/1"}}>
+                        <img src={img} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div style={{padding:"36px 30px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
+                <span style={{alignSelf:"flex-start",background:"#CC1B1B",color:"#fff",fontSize:12,fontWeight:800,letterSpacing:2,textTransform:"uppercase",padding:"6px 12px",borderRadius:4,marginBottom:16}}>Upcoming Foundation Event</span>
+                <h3 style={{fontSize:"clamp(28px,4.5vw,44px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",lineHeight:1.1,marginBottom:14}}>MC Surface <span style={{color:"#E8B93D"}}>Funtime &amp; Giveaway</span></h3>
+                <p style={{fontSize:16,color:"#C9BBA3",lineHeight:1.75,marginBottom:20}}>Come let&rsquo;s celebrate the season! A Christmas day of fun for the children of the community, with games, dancing, lots of gifts and a visit from Santa Claus.</p>
+                <div style={{display:"grid",gap:12,marginBottom:22}}>
+                  {[["📅","Friday, 25 December 2026"],["🕚","11:00 AM"],["📍","Old Karmo Play Ground"]].map(([ic,t])=>(
+                    <div key={t} style={{display:"flex",alignItems:"center",gap:12,color:"#fff",fontSize:17,fontWeight:700}}>
+                      <span style={{fontSize:22}}>{ic}</span>{t}
+                    </div>
+                  ))}
+                </div>
+                <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:24}}>
+                  {["Games","Dance","Lots of Gifts","Santa Claus"].map(t=>(
+                    <span key={t} style={{background:"rgba(212,160,23,0.15)",border:"1px solid #D4A017",color:"#E8B93D",fontSize:13,fontWeight:700,padding:"6px 14px",borderRadius:20}}>{t}</span>
+                  ))}
+                </div>
+                <div style={{background:"rgba(255,255,255,0.06)",borderRadius:10,padding:"16px 18px",marginBottom:22}}>
+                  <p style={{margin:0,fontSize:14,color:"#C9BBA3",lineHeight:1.7}}>Want to support? We welcome donations of food stuff, school items or cash. Please call <a href="tel:+2348038543138" style={{color:"#E8B93D",fontWeight:800}}>08038543138</a>.</p>
+                </div>
+                <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+                  <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate Cash</button>
+                  <a href="tel:+2348038543138" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"11px 28px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase"}}>Call to Donate Items</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Comedy Junction ticket (collapsible) */}
+          <div id="tickets" ref={ticketsRef} style={{marginBottom:56,scrollMarginTop:90,borderRadius:16,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
+            <button type="button" aria-expanded={ticketsOpen} aria-controls="comedy-junction-panel" onClick={()=>setTicketsOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:16,background:"#171310",border:"none",cursor:"pointer",padding:"26px 28px",textAlign:"left"}}>
+              <span>
+                <span style={{display:"block",fontSize:12,letterSpacing:3,color:"#D4A017",fontWeight:700,textTransform:"uppercase",marginBottom:6}}>MC Surface Comedy Junction</span>
+                <span style={{display:"block",fontFamily:"Anton,Impact,sans-serif",fontSize:"clamp(26px,4.5vw,40px)",color:"#fff",lineHeight:1.1}}>Comedy Junction Ticket</span>
+                <span style={{display:"block",fontSize:14,color:"#E8B93D",fontWeight:700,marginTop:8}}>{ticketsOpen?"Click to hide":"Click to view information"}</span>
+              </span>
+              <span aria-hidden="true" style={{fontSize:26,color:"#E8B93D",flexShrink:0,transition:"transform 0.25s",transform:ticketsOpen?"rotate(180deg)":"none"}}>&#9660;</span>
+            </button>
+            {ticketsOpen&&(
+              <div id="comedy-junction-panel" style={{padding:"40px 24px 56px"}}>
+                <div style={{maxWidth:1100,margin:"0 auto"}}>
           <div style={{borderRadius:16,overflow:"hidden",marginBottom:56}}>
             <img src={I_FLIER} alt="MC Surface Comedy Junction event flyer" style={{width:"100%",height:"auto",display:"block"}}/>
           </div>
@@ -565,99 +708,20 @@ export default function App(){
             </div>
             <button style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"14px 32px",fontSize:15,fontWeight:800,cursor:"pointer",textTransform:"uppercase",letterSpacing:1}} onClick={reset}>Buy More Tickets</button>
           </div>)}
-        </div>
-      </section>
-
-      {/* SURFACE BLOCK MONDAY */}
-      <section id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center"}}>
-        <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
-        <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
-          <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
-          <h2 style={{fontSize:"clamp(36px,7vw,76px)",marginBottom:10,lineHeight:0.9}}>SURFACE BLOCK MONDAY</h2>
-          <p style={{fontSize:18,color:"rgba(255,255,255,0.85)",marginBottom:8,fontWeight:600}}>The biggest Monday nightlife in Abuja</p>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",marginBottom:8}}>Entertainment &middot; Music &middot; Vibes &middot; Networking &middot; Games</p>
-          <p style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginBottom:4,fontWeight:700}}>🎤 MC Surface &nbsp;&nbsp; 🎧 DJ Emmy</p>
-          <p style={{fontSize:13,color:"rgba(255,255,255,0.6)",marginBottom:200}}>📍 De Fun Villa Garden, Behind Nizamiye Hospital, Abuja</p>
-          <a href="tel:+2348036623078" style={{display:"inline-block",background:"#FFD600",color:"#171310",padding:"16px 36px",borderRadius:4,fontWeight:900,fontSize:17,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>📞 Reserve a Table: +234 803 662 3078</a>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section id="services" style={{padding:"88px 24px",background:"#fff"}}>
-        <div style={{maxWidth:1100,margin:"0 auto"}}>
-          <div style={{textAlign:"center",marginBottom:48}}>
-            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>What I Do</p>
-            <h2 style={{fontSize:"clamp(32px,5vw,52px)"}}>Services</h2>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:24}}>
-            {[
-              {emoji:"🎤",title:"Stand-Up Comedy",desc:"Hilarious stand-up performances that keep audiences in stitches from start to finish."},
-              {emoji:"🎉",title:"Event Hosting (MC)",desc:"Spontaneous, charismatic MC services for events of all sizes across Nigeria."},
-              {emoji:"💼",title:"Corporate Events",desc:"Professional hosting for corporate dinners, product launches, and brand activations."},
-              {emoji:"🌟",title:"Brand Appearances",desc:"Engage your audience with a personality that leaves lasting impressions."},
-              {emoji:"🎬",title:"Show Production",desc:"Full-package show production and event packaging from concept to execution."},
-              {emoji:"📋",title:"General Event Planning",desc:"End-to-end event planning and coordination for memorable experiences."},
-            ].map(s=>(
-              <div key={s.title} className="ch" style={{background:"linear-gradient(155deg,#241F19,#171310)",borderRadius:12,padding:"28px 24px",borderLeft:"4px solid #D4A017",transition:"all 0.2s",boxShadow:"0 10px 28px -6px rgba(0,0,0,0.5)"}}>
-                <div style={{fontSize:32,marginBottom:12}}>{s.emoji}</div>
-                <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",marginBottom:8,color:"#fff"}}>{s.title}</h3>
-                <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* HUMANITARIAN */}
-      <section id="humanitarian" style={{padding:"88px 24px",background:"#fff"}}>
-        <div style={{maxWidth:1100,margin:"0 auto"}}>
-          <div style={{textAlign:"center",marginBottom:56}}>
-            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Giving Back</p>
-            <h2 style={{fontSize:"clamp(32px,5vw,52px)",marginBottom:16}}>Surface Concept Foundation</h2>
-            <p style={{fontSize:18,color:"#D4A017",fontWeight:700,fontStyle:"italic",marginBottom:20}}>"Restoring Hope. Inspiring Dreams. Transforming Lives."</p>
-            <p style={{fontSize:16,color:"#4A4038",maxWidth:720,margin:"0 auto",lineHeight:1.8}}>Children are the heartbeat of every nation. Surface Concept Foundation is a non-governmental organization dedicated to improving the lives of children by providing support, creating opportunities, and restoring hope where it is needed most.</p>
-            <div style={{display:"flex",gap:36,flexWrap:"wrap",justifyContent:"center",marginTop:32}}>
-              {[["10K+","Lives Touched"],["200+","Communities Reached"],["5+","Years of Impact"]].map(([n,l])=>(
-                <div key={l} style={{borderLeft:"3px solid #D4A017",paddingLeft:14,textAlign:"left"}}>
-                  <div style={{fontSize:30,fontWeight:900,fontFamily:"Anton,Impact,sans-serif",color:"#171310"}}>{n}</div>
-                  <div style={{fontSize:12,color:"#8C7A5C",textTransform:"uppercase",letterSpacing:1}}>{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Upcoming foundation event */}
-          <div style={{background:"#171310",borderRadius:16,overflow:"hidden",marginBottom:56,border:"2px solid #D4A017"}}>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",alignItems:"stretch"}}>
-              <a href="/funtime-giveaway-flyer.jpg" target="_blank" rel="noopener noreferrer" style={{display:"block",background:"#F2EFE6"}}>
-                <img src="/funtime-giveaway-flyer.jpg" alt="MC Surface Funtime and Giveaway flyer: Friday 25 December, 11AM, Old Karmo Play Ground" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
-              </a>
-              <div style={{padding:"36px 30px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
-                <span style={{alignSelf:"flex-start",background:"#CC1B1B",color:"#fff",fontSize:12,fontWeight:800,letterSpacing:2,textTransform:"uppercase",padding:"6px 12px",borderRadius:4,marginBottom:16}}>Upcoming Foundation Event</span>
-                <h3 style={{fontSize:"clamp(28px,4.5vw,44px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",lineHeight:1.1,marginBottom:14}}>MC Surface <span style={{color:"#E8B93D"}}>Funtime &amp; Giveaway</span></h3>
-                <p style={{fontSize:16,color:"#C9BBA3",lineHeight:1.75,marginBottom:20}}>Come let&rsquo;s celebrate the season! A Christmas day of fun for the children of the community, with games, dancing, lots of gifts and a visit from Santa Claus.</p>
-                <div style={{display:"grid",gap:12,marginBottom:22}}>
-                  {[["📅","Friday, 25 December 2026"],["🕚","11:00 AM"],["📍","Old Karmo Play Ground"]].map(([ic,t])=>(
-                    <div key={t} style={{display:"flex",alignItems:"center",gap:12,color:"#fff",fontSize:17,fontWeight:700}}>
-                      <span style={{fontSize:22}}>{ic}</span>{t}
-                    </div>
-                  ))}
-                </div>
-                <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:24}}>
-                  {["Games","Dance","Lots of Gifts","Santa Claus"].map(t=>(
-                    <span key={t} style={{background:"rgba(212,160,23,0.15)",border:"1px solid #D4A017",color:"#E8B93D",fontSize:13,fontWeight:700,padding:"6px 14px",borderRadius:20}}>{t}</span>
-                  ))}
-                </div>
-                <div style={{background:"rgba(255,255,255,0.06)",borderRadius:10,padding:"16px 18px",marginBottom:22}}>
-                  <p style={{margin:0,fontSize:14,color:"#C9BBA3",lineHeight:1.7}}>Want to support? We welcome donations of food stuff, school items or cash. Please call <a href="tel:+2348038543138" style={{color:"#E8B93D",fontWeight:800}}>08038543138</a>.</p>
-                </div>
-                <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-                  <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate Cash</button>
-                  <a href="tel:+2348038543138" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"11px 28px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase"}}>Call to Donate Items</a>
                 </div>
               </div>
-            </div>
+            )}
           </div>
+
+          {fLb!==null&&(
+            <div role="dialog" aria-modal="true" aria-label="Foundation photo viewer" style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.95)",zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",padding:24}} onClick={()=>setFLb(null)}>
+              <img src={IH[fLb]} alt={"Foundation activity "+(fLb+1)} style={{maxWidth:"100%",maxHeight:"88vh",borderRadius:8,objectFit:"contain"}} onClick={e=>e.stopPropagation()}/>
+              <button type="button" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setFLb((fLb+IH.length-1)%IH.length);}} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8249;</button>
+              <button type="button" aria-label="Next photo" onClick={e=>{e.stopPropagation();setFLb((fLb+1)%IH.length);}} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8250;</button>
+              <button type="button" aria-label="Close" onClick={()=>setFLb(null)} style={{position:"absolute",top:16,right:20,background:"transparent",border:"none",color:"#fff",fontSize:40,cursor:"pointer",lineHeight:1}}>&times;</button>
+              <span style={{position:"absolute",bottom:18,left:0,right:0,textAlign:"center",color:"#C9BBA3",fontSize:13,letterSpacing:2}}>{fLb+1} / {IH.length}</span>
+            </div>
+          )}
 
           {/* Vision & Mission */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:56}}>
@@ -688,18 +752,6 @@ export default function App(){
                 <div key={i} style={{display:"flex",alignItems:"flex-start",gap:14,background:"#F7F1E4",borderRadius:10,padding:"22px 20px"}}>
                   <span style={{fontSize:30,flexShrink:0}}>{item.icon}</span>
                   <p style={{fontSize:16,color:"#2B241C",lineHeight:1.7,margin:0,fontWeight:700}}>{item.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Photo grid */}
-          <div style={{marginBottom:40}}>
-            <h3 style={{fontSize:"clamp(22px,4vw,36px)",fontFamily:"Anton,Impact,sans-serif",marginBottom:24,textAlign:"center"}}>Foundation in Action</h3>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12}}>
-              {IH.map((img,i)=>(
-                <div key={i} style={{borderRadius:10,overflow:"hidden",aspectRatio:"4/3"}}>
-                  <img src={img} alt={"Foundation activity "+(i+1)} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
                 </div>
               ))}
             </div>
