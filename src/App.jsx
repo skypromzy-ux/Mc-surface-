@@ -54,6 +54,11 @@ const SVC_MSG = {
   "Show Production":"Hi MC Surface, I'd like to discuss Show Production services.",
   "General Event Planning":"Hi MC Surface, I'd like to enquire about General Event Planning.",
 };
+// Past foundation event photos: the original ten, then the 16 added files in /public/past-event.
+const PAST_PHOTOS = [
+  ...IH.map((src)=>({full:src,thumb:src})),
+  ...Array.from({length:16},(_,k)=>{const n=String(k+1).padStart(2,"0");return {full:"/past-event/fun-"+n+".jpg",thumb:"/past-event/fun-"+n+"-thumb.jpg"};}),
+];
 const GALS = [I_NG10,I_NG9,I_NG8,I_NG7,I_NG6,I_NG5,I_NG4,I_NG3,I_NG2,I_NG1,I_G1,I_G2,I_G3,I_G4,I_G5,I_G6];
 
 function fN(n){if(n>=1000000)return "\u20a6"+(n/1000000)+"M";if(n>=1000)return "\u20a6"+(n/1000)+"K";return "\u20a6"+n.toLocaleString();}
@@ -110,6 +115,7 @@ export default function App(){
   const [txRef,setTxRef]=useState("");
   const [lb,setLb]=useState(null);
   const [fLb,setFLb]=useState(null);
+  const touchX=useRef(null);
   const [ticketsOpen,setTicketsOpen]=useState(false);
   const [photosOpen,setPhotosOpen]=useState(false);
   const [bookStep,setBookStep]=useState(null);
@@ -148,13 +154,20 @@ export default function App(){
     return()=>document.removeEventListener("click",onClick);
   },[]);
 
+  // Load the neighbouring photos ahead of time so swiping feels instant.
+  useEffect(()=>{
+    if(fLb===null)return;
+    const n=PAST_PHOTOS.length;
+    [(fLb+1)%n,(fLb+n-1)%n].forEach(j=>{const im=new Image();im.src=PAST_PHOTOS[j].full;});
+  },[fLb]);
+
   // Keyboard controls for the foundation photo viewer.
   useEffect(()=>{
     if(fLb===null)return;
     const onKey=(e)=>{
       if(e.key==="Escape")setFLb(null);
-      else if(e.key==="ArrowRight")setFLb(i=>(i+1)%IH.length);
-      else if(e.key==="ArrowLeft")setFLb(i=>(i+IH.length-1)%IH.length);
+      else if(e.key==="ArrowRight")setFLb(i=>(i+1)%PAST_PHOTOS.length);
+      else if(e.key==="ArrowLeft")setFLb(i=>(i+PAST_PHOTOS.length-1)%PAST_PHOTOS.length);
     };
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
@@ -389,6 +402,7 @@ export default function App(){
         .gi:hover{opacity:0.85;transform:scale(1.02);}
         .tc:hover{transform:translateY(-4px);box-shadow:0 16px 32px -8px rgba(0,0,0,0.35)!important;}
         .sb:hover{background:linear-gradient(155deg,#D4A017,#A8720F)!important;box-shadow:0 4px 10px -2px rgba(212,160,23,0.5)!important;}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
         @media(max-width:768px){
           .ag{grid-template-columns:1fr!important;}
           .ap{order:2;margin-top:32px;}
@@ -467,9 +481,10 @@ export default function App(){
       <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:"rgba(255,255,255,0.97)",backdropFilter:"blur(12px)",borderBottom:"2px solid #E9DEC4"}}>
         <div style={{maxWidth:1100,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:64,gap:16}}>
           <img src={I_LOGO} alt="Surface Concept" style={{height:44,objectFit:"contain",flexShrink:0}}/>
-          <div style={{display:"flex",gap:18,alignItems:"center",flexWrap:"nowrap"}}>
+          <div style={{display:"flex",gap:14,alignItems:"center",flexWrap:"nowrap"}}>
             {NAV.map(([h,l])=><a key={h} href={h} className="hl hm" style={{fontSize:13,fontWeight:700,letterSpacing:1,color:"#171310",textTransform:"uppercase",whiteSpace:"nowrap"}}>{l}</a>)}
             <a href="#tickets" style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",padding:"8px 16px",borderRadius:4,fontWeight:800,fontSize:13,letterSpacing:1,textTransform:"uppercase",whiteSpace:"nowrap",flexShrink:0}}>Buy Tickets</a>
+            <button type="button" onClick={()=>setDonateOpen(true)} style={{background:"transparent",border:"2px solid #D4A017",color:"#171310",padding:"6px 14px",borderRadius:4,fontWeight:800,fontSize:13,letterSpacing:1,textTransform:"uppercase",whiteSpace:"nowrap",flexShrink:0,cursor:"pointer",fontFamily:"inherit",lineHeight:"normal"}}>Donate</button>
           </div>
         </div>
       </nav>
@@ -541,24 +556,9 @@ export default function App(){
         </div>
       </section>
 
-      {/* HUMANITARIAN */}
-      <section id="humanitarian" style={{padding:"88px 24px",background:"#fff"}}>
+      {/* EVENTS: Funtime & Giveaway, Comedy Junction tickets, Surface Block Monday */}
+      <section id="events" style={{padding:"0 24px",background:"#fff"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
-          <div style={{textAlign:"center",marginBottom:56}}>
-            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Giving Back</p>
-            <h2 style={{fontSize:"clamp(32px,5vw,52px)",marginBottom:16}}>Surface Concept Foundation</h2>
-            <p style={{fontSize:18,color:"#D4A017",fontWeight:700,fontStyle:"italic",marginBottom:20}}>"Restoring Hope. Inspiring Dreams. Transforming Lives."</p>
-            <p style={{fontSize:16,color:"#4A4038",maxWidth:720,margin:"0 auto",lineHeight:1.8}}>Children are the heartbeat of every nation. Surface Concept Foundation is a non-governmental organization dedicated to improving the lives of children by providing support, creating opportunities, and restoring hope where it is needed most.</p>
-            <div style={{display:"flex",gap:36,flexWrap:"wrap",justifyContent:"center",marginTop:32}}>
-              {[["10K+","Lives Touched"],["200+","Communities Reached"],["5+","Years of Impact"]].map(([n,l])=>(
-                <div key={l} style={{borderLeft:"3px solid #D4A017",paddingLeft:14,textAlign:"left"}}>
-                  <div style={{fontSize:30,fontWeight:900,fontFamily:"Anton,Impact,sans-serif",color:"#171310"}}>{n}</div>
-                  <div style={{fontSize:12,color:"#8C7A5C",textTransform:"uppercase",letterSpacing:1}}>{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Upcoming foundation event */}
           <div style={{background:"#171310",borderRadius:16,overflow:"hidden",marginBottom:56,border:"2px solid #D4A017"}}>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",alignItems:"stretch"}}>
@@ -579,9 +579,9 @@ export default function App(){
                     {photosOpen&&(
                       <div id="foundation-photos-panel" style={{padding:14}}>
                         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))",gap:8}}>
-                          {IH.map((img,i)=>(
+                          {PAST_PHOTOS.map((photo,i)=>(
                             <button key={i} type="button" aria-label={"View foundation photo "+(i+1)} onClick={()=>setFLb(i)} style={{padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:8,overflow:"hidden",aspectRatio:"1/1"}}>
-                              <img src={img} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                              <img src={photo.thumb} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
                             </button>
                           ))}
                         </div>
@@ -714,7 +714,7 @@ export default function App(){
           </div>
 
           {/* SURFACE BLOCK MONDAY */}
-          <div id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center",borderRadius:16,overflow:"hidden",marginBottom:56,scrollMarginTop:90}}>
+          <div id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center",borderRadius:16,overflow:"hidden",marginBottom:0,scrollMarginTop:90}}>
         <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
         <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
           <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
@@ -728,14 +728,43 @@ export default function App(){
           </div>
 
           {fLb!==null&&(
-            <div role="dialog" aria-modal="true" aria-label="Foundation photo viewer" style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.95)",zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",padding:24}} onClick={()=>setFLb(null)}>
-              <img src={IH[fLb]} alt={"Foundation activity "+(fLb+1)} style={{maxWidth:"100%",maxHeight:"88vh",borderRadius:8,objectFit:"contain"}} onClick={e=>e.stopPropagation()}/>
-              <button type="button" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setFLb((fLb+IH.length-1)%IH.length);}} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8249;</button>
-              <button type="button" aria-label="Next photo" onClick={e=>{e.stopPropagation();setFLb((fLb+1)%IH.length);}} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8250;</button>
+            <div role="dialog" aria-modal="true" aria-label="Foundation photo viewer" style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.95)",zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",padding:24,touchAction:"pan-y"}} onClick={()=>setFLb(null)}
+              onTouchStart={e=>{touchX.current=e.touches[0].clientX;}}
+              onTouchEnd={e=>{
+                if(touchX.current===null)return;
+                const dx=e.changedTouches[0].clientX-touchX.current;
+                touchX.current=null;
+                const n=PAST_PHOTOS.length;
+                if(dx<-50)setFLb(i=>(i+1)%n);
+                else if(dx>50)setFLb(i=>(i+n-1)%n);
+              }}>
+              <img key={fLb} src={PAST_PHOTOS[fLb].full} alt={"Foundation activity "+(fLb+1)} style={{maxWidth:"100%",maxHeight:"88vh",borderRadius:8,objectFit:"contain",animation:"fadeIn 0.25s ease",userSelect:"none"}} draggable={false} onClick={e=>e.stopPropagation()}/>
+              <button type="button" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setFLb((fLb+PAST_PHOTOS.length-1)%PAST_PHOTOS.length);}} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8249;</button>
+              <button type="button" aria-label="Next photo" onClick={e=>{e.stopPropagation();setFLb((fLb+1)%PAST_PHOTOS.length);}} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8250;</button>
               <button type="button" aria-label="Close" onClick={()=>setFLb(null)} style={{position:"absolute",top:16,right:20,background:"transparent",border:"none",color:"#fff",fontSize:40,cursor:"pointer",lineHeight:1}}>&times;</button>
-              <span style={{position:"absolute",bottom:18,left:0,right:0,textAlign:"center",color:"#C9BBA3",fontSize:13,letterSpacing:2}}>{fLb+1} / {IH.length}</span>
+              <span style={{position:"absolute",bottom:18,left:0,right:0,textAlign:"center",color:"#C9BBA3",fontSize:13,letterSpacing:2}}>{fLb+1} / {PAST_PHOTOS.length}</span>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* HUMANITARIAN */}
+      <section id="humanitarian" style={{padding:"88px 24px",background:"#fff"}}>
+        <div style={{maxWidth:1100,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:56}}>
+            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Giving Back</p>
+            <h2 style={{fontSize:"clamp(32px,5vw,52px)",marginBottom:16}}>Surface Concept Foundation</h2>
+            <p style={{fontSize:18,color:"#D4A017",fontWeight:700,fontStyle:"italic",marginBottom:20}}>"Restoring Hope. Inspiring Dreams. Transforming Lives."</p>
+            <p style={{fontSize:16,color:"#4A4038",maxWidth:720,margin:"0 auto",lineHeight:1.8}}>Children are the heartbeat of every nation. Surface Concept Foundation is a non-governmental organization dedicated to improving the lives of children by providing support, creating opportunities, and restoring hope where it is needed most.</p>
+            <div style={{display:"flex",gap:36,flexWrap:"wrap",justifyContent:"center",marginTop:32}}>
+              {[["10K+","Lives Touched"],["200+","Communities Reached"],["5+","Years of Impact"]].map(([n,l])=>(
+                <div key={l} style={{borderLeft:"3px solid #D4A017",paddingLeft:14,textAlign:"left"}}>
+                  <div style={{fontSize:30,fontWeight:900,fontFamily:"Anton,Impact,sans-serif",color:"#171310"}}>{n}</div>
+                  <div style={{fontSize:12,color:"#8C7A5C",textTransform:"uppercase",letterSpacing:1}}>{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Vision & Mission */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:56}}>
