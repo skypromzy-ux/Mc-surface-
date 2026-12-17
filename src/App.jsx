@@ -844,7 +844,7 @@ export default function App(){
           </div>
           <div style={{borderTop:"1px solid #171310",paddingTop:24,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
             <p style={{fontSize:13,color:"#6B5F4E"}}>&copy; 2026 Surface Concept Entertainment. All rights reserved.</p>
-            <p style={{fontSize:13,color:"#6B5F4E"}}>Powered by Paystack &middot; Built by Ashini'uren Web Concept</p>
+            <p style={{fontSize:13,color:"#6B5F4E"}}>Powered by Paystack &middot; <a href="https://wa.me/2347088319082?text=Hi%2C%20I%20saw%20the%20MC%20Surface%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" style={{color:"#A89572",textDecoration:"underline"}}>Built by Ashini'uren Web Concept</a></p>
           </div>
         </div>
       </footer>
