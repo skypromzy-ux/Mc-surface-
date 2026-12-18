@@ -403,11 +403,32 @@ export default function App(){
         .tc:hover{transform:translateY(-4px);box-shadow:0 16px 32px -8px rgba(0,0,0,0.35)!important;}
         .sb:hover{background:linear-gradient(155deg,#D4A017,#A8720F)!important;box-shadow:0 4px 10px -2px rgba(212,160,23,0.5)!important;}
         @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        .at{grid-column:1;grid-row:1;}
+        .ap{grid-column:2;grid-row:1;}
+        .ae{grid-column:1 / -1;grid-row:2;min-width:0;}
+        .nb{background:transparent;border:2px solid #D4A017;color:#171310;padding:6px 14px;border-radius:4px;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;cursor:pointer;font-family:inherit;line-height:normal;display:inline-block;transition:background 0.15s;}
+        .nb:hover{background:rgba(212,160,23,0.16);}
         @media(max-width:768px){
           .ag{grid-template-columns:1fr!important;}
-          .ap{order:2;margin-top:32px;}
-          .at{order:1;}
+          .at{grid-column:1;grid-row:1;}
+          .ae{grid-column:1;grid-row:2;}
+          .ap{grid-column:1;grid-row:3;margin-top:32px;}
           .hm{display:none!important;}
+        }
+        @media(max-width:1100px){
+          .hm2{display:none!important;}
+        }
+        @media(max-width:480px){
+          .ni{padding:0 12px!important;gap:8px!important;}
+          .nl{height:38px!important;}
+          .nr{gap:6px!important;}
+          .nb{padding:5px 8px;font-size:11.5px;letter-spacing:0.3px;}
+        }
+        @media(max-width:350px){
+          .ni{padding:0 8px!important;gap:6px!important;}
+          .nl{height:32px!important;}
+          .nr{gap:4px!important;}
+          .nb{padding:5px 6px;font-size:10.5px;letter-spacing:0;border-width:1.5px;}
         }
       `}</style>
 
@@ -479,12 +500,13 @@ export default function App(){
 
       {/* NAVBAR */}
       <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:"rgba(255,255,255,0.97)",backdropFilter:"blur(12px)",borderBottom:"2px solid #E9DEC4"}}>
-        <div style={{maxWidth:1100,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:64,gap:16}}>
-          <img src={I_LOGO} alt="Surface Concept" style={{height:44,objectFit:"contain",flexShrink:0}}/>
-          <div style={{display:"flex",gap:14,alignItems:"center",flexWrap:"nowrap"}}>
-            {NAV.map(([h,l])=><a key={h} href={h} className="hl hm" style={{fontSize:13,fontWeight:700,letterSpacing:1,color:"#171310",textTransform:"uppercase",whiteSpace:"nowrap"}}>{l}</a>)}
-            <a href="#tickets" style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",padding:"8px 16px",borderRadius:4,fontWeight:800,fontSize:13,letterSpacing:1,textTransform:"uppercase",whiteSpace:"nowrap",flexShrink:0}}>Buy Tickets</a>
-            <button type="button" onClick={()=>setDonateOpen(true)} style={{background:"transparent",border:"2px solid #D4A017",color:"#171310",padding:"6px 14px",borderRadius:4,fontWeight:800,fontSize:13,letterSpacing:1,textTransform:"uppercase",whiteSpace:"nowrap",flexShrink:0,cursor:"pointer",fontFamily:"inherit",lineHeight:"normal"}}>Donate</button>
+        <div className="ni" style={{maxWidth:1100,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:64,gap:16}}>
+          <img className="nl" src={I_LOGO} alt="Surface Concept" style={{height:44,objectFit:"contain",flexShrink:0}}/>
+          <div className="nr" style={{display:"flex",gap:14,alignItems:"center",flexWrap:"nowrap"}}>
+            {NAV.map(([h,l])=><a key={h} href={h} className="hl hm hm2" style={{fontSize:13,fontWeight:700,letterSpacing:1,color:"#171310",textTransform:"uppercase",whiteSpace:"nowrap"}}>{l}</a>)}
+            <button type="button" className="nb" onClick={()=>setBookStep("service")}>Book Me</button>
+            <a href="#tickets" className="nb">Buy Tickets</a>
+            <button type="button" className="nb" onClick={()=>setDonateOpen(true)}>Donate</button>
           </div>
         </div>
       </nav>
@@ -523,6 +545,194 @@ export default function App(){
             </div>
             <button onClick={()=>setBookStep("service")} className="sb" style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"13px 28px",fontSize:15,fontWeight:800,letterSpacing:1,textTransform:"uppercase",cursor:"pointer",transition:"transform 0.15s, box-shadow 0.15s"}}>Book MC Surface</button>
           </div>
+          <div className="ae">
+            {/* Upcoming foundation event */}
+            <div style={{background:"#2A241C",borderRadius:16,overflow:"hidden",marginBottom:56,border:"2px solid #D4A017"}}>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",alignItems:"stretch"}}>
+                <div style={{background:"#F2EFE6",display:"flex",flexDirection:"column"}}>
+                  <a href="/funtime-giveaway-flyer.jpg" target="_blank" rel="noopener noreferrer" style={{display:"block"}}>
+                    <img src="/funtime-giveaway-flyer.jpg" alt="MC Surface Funtime and Giveaway flyer: Friday 25 December, 11AM, Old Karmo Play Ground" loading="lazy" style={{width:"100%",height:"auto",display:"block"}}/>
+                  </a>
+                  <div style={{padding:"0 14px 16px"}}>
+                    <div style={{borderRadius:12,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
+                      <button type="button" aria-expanded={photosOpen} aria-controls="foundation-photos-panel" onClick={()=>setPhotosOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:12,background:"#171310",border:"none",cursor:"pointer",padding:"18px 20px",textAlign:"left"}}>
+                        <span>
+                          <span style={{display:"block",fontSize:11,letterSpacing:3,color:"#D4A017",fontWeight:700,textTransform:"uppercase",marginBottom:4}}>Foundation in Action</span>
+                          <span style={{display:"block",fontFamily:"Anton,Impact,sans-serif",fontSize:"clamp(22px,3.5vw,28px)",color:"#fff",lineHeight:1.1}}>Past Foundation Pictures</span>
+                          <span style={{display:"block",fontSize:13,color:"#E8B93D",fontWeight:700,marginTop:6}}>{photosOpen?"Click to hide":"Click to view photos"}</span>
+                        </span>
+                        <span aria-hidden="true" style={{fontSize:22,color:"#E8B93D",flexShrink:0,transition:"transform 0.25s",transform:photosOpen?"rotate(180deg)":"none"}}>&#9660;</span>
+                      </button>
+                      {photosOpen&&(
+                        <div id="foundation-photos-panel" style={{padding:14}}>
+                          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))",gap:8}}>
+                            {PAST_PHOTOS.map((photo,i)=>(
+                              <button key={i} type="button" aria-label={"View foundation photo "+(i+1)} onClick={()=>setFLb(i)} style={{padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:8,overflow:"hidden",aspectRatio:"1/1"}}>
+                                <img src={photo.thumb} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div style={{padding:"36px 30px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
+                  <span style={{alignSelf:"flex-start",background:"#CC1B1B",color:"#fff",fontSize:12,fontWeight:800,letterSpacing:2,textTransform:"uppercase",padding:"6px 12px",borderRadius:4,marginBottom:16}}>Upcoming Foundation Event</span>
+                  <h3 style={{fontSize:"clamp(28px,4.5vw,44px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",lineHeight:1.1,marginBottom:14}}>MC Surface <span style={{color:"#E8B93D"}}>Funtime &amp; Giveaway</span></h3>
+                  <p style={{fontSize:16,color:"#C9BBA3",lineHeight:1.75,marginBottom:20}}>Come let&rsquo;s celebrate the season! A Christmas day of fun for the children of the community, with games, dancing, lots of gifts and a visit from Santa Claus.</p>
+                  <div style={{display:"grid",gap:12,marginBottom:22}}>
+                    {[["📅","Friday, 25 December 2026"],["🕚","11:00 AM"],["📍","Old Karmo Play Ground"]].map(([ic,t])=>(
+                      <div key={t} style={{display:"flex",alignItems:"center",gap:12,color:"#fff",fontSize:17,fontWeight:700}}>
+                        <span style={{fontSize:22}}>{ic}</span>{t}
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:24}}>
+                    {["Games","Dance","Lots of Gifts","Santa Claus"].map(t=>(
+                      <span key={t} style={{background:"rgba(212,160,23,0.15)",border:"1px solid #D4A017",color:"#E8B93D",fontSize:13,fontWeight:700,padding:"6px 14px",borderRadius:20}}>{t}</span>
+                    ))}
+                  </div>
+                  <div style={{background:"rgba(255,255,255,0.06)",borderRadius:10,padding:"16px 18px",marginBottom:22}}>
+                    <p style={{margin:0,fontSize:14,color:"#C9BBA3",lineHeight:1.7}}>Want to support? We welcome donations of food stuff, school items or cash. Please call <a href="tel:+2348038543138" style={{color:"#E8B93D",fontWeight:800}}>08038543138</a>.</p>
+                  </div>
+                  <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+                    <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate Cash</button>
+                    <a href="tel:+2348038543138" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"11px 28px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase"}}>Call to Donate Items</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Comedy Junction ticket (collapsible) */}
+            <div id="tickets" ref={ticketsRef} style={{marginBottom:56,scrollMarginTop:90,borderRadius:16,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
+              <button type="button" aria-expanded={ticketsOpen} aria-controls="comedy-junction-panel" onClick={()=>setTicketsOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:16,background:"#2A241C",border:"none",cursor:"pointer",padding:"26px 28px",textAlign:"left"}}>
+                <span>
+                  <span style={{display:"block",fontSize:12,letterSpacing:3,color:"#D4A017",fontWeight:700,textTransform:"uppercase",marginBottom:6}}>MC Surface Comedy Junction</span>
+                  <span style={{display:"block",fontFamily:"Anton,Impact,sans-serif",fontSize:"clamp(26px,4.5vw,40px)",color:"#fff",lineHeight:1.1}}>Comedy Junction Ticket</span>
+                  <span style={{display:"block",fontSize:14,color:"#E8B93D",fontWeight:700,marginTop:8}}>{ticketsOpen?"Click to hide":"Click to view information"}</span>
+                </span>
+                <span aria-hidden="true" style={{fontSize:26,color:"#E8B93D",flexShrink:0,transition:"transform 0.25s",transform:ticketsOpen?"rotate(180deg)":"none"}}>&#9660;</span>
+              </button>
+              {ticketsOpen&&(
+                <div id="comedy-junction-panel" style={{padding:"40px 24px 56px"}}>
+                  <div style={{maxWidth:1100,margin:"0 auto"}}>
+            <div style={{borderRadius:16,overflow:"hidden",marginBottom:56}}>
+              <img src={I_FLIER} alt="MC Surface Comedy Junction event flyer" style={{width:"100%",height:"auto",display:"block"}}/>
+            </div>
+
+            <div style={{textAlign:"center",marginBottom:40}}>
+              <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Secure Your Spot</p>
+              <h2 style={{fontSize:"clamp(30px,5vw,50px)",marginBottom:8}}>Choose Your Experience</h2>
+              <p style={{color:"#8C7A5C",fontSize:15}}>Mix and match &mdash; select as many packages as you like</p>
+            </div>
+
+            {step==="tickets"&&(<>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:16,marginBottom:32}}>
+                {TICKETS.map(t=>{const qty=qtys[t.id];const active=qty>0;return(
+                  <div key={t.id} className="tc" style={{background:"#fff",borderRadius:12,overflow:"hidden",outline:active?"3px solid "+t.bg:"3px solid transparent",transform:active?"translateY(-4px)":"none",boxShadow:active?"0 12px 36px "+t.bg+"44":"0 2px 12px rgba(0,0,0,0.06)",transition:"all 0.2s"}}>
+                    <div style={{background:t.bg,padding:"18px 18px 14px"}}>
+                      <div style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",letterSpacing:3,marginBottom:4}}>{t.name}</div>
+                      <div style={{fontSize:40,fontWeight:900,color:"#fff",lineHeight:1,fontFamily:"Anton,Impact,sans-serif"}}>{fN(t.price)}</div>
+                    </div>
+                    {t.flier&&<img src={t.flier} alt={t.name+" ticket flier"} style={{width:"100%",height:"auto",display:"block"}}/>}
+                    <div style={{padding:"14px 18px 18px"}}>
+                      <ul style={{listStyle:"none",marginBottom:14}}>
+                        {t.perks.map(p=><li key={p} style={{fontSize:13,color:"#4A4038",marginBottom:5,display:"flex",alignItems:"flex-start"}}><span style={{color:t.bg,marginRight:6,fontWeight:900,flexShrink:0}}>&#10003;</span>{p}</li>)}
+                      </ul>
+                      <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:14,background:"#F2EADA",borderRadius:8,padding:"9px 0",marginBottom:8}}>
+                        <button style={{width:30,height:30,borderRadius:"50%",border:"2px solid "+t.bg,background:"transparent",fontSize:18,cursor:qty===0?"not-allowed":"pointer",color:t.bg,opacity:qty===0?0.3:1,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}} onClick={()=>chg(t.id,-1)} disabled={qty===0}>&#8722;</button>
+                        <span style={{fontSize:22,fontWeight:900,color:active?t.bg:"#2B241C",minWidth:26,textAlign:"center",fontFamily:"Anton,Impact,sans-serif"}}>{qty}</span>
+                        <button style={{width:30,height:30,borderRadius:"50%",border:"2px solid "+t.bg,background:"transparent",fontSize:18,cursor:"pointer",color:t.bg,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}} onClick={()=>chg(t.id,1)}>&#43;</button>
+                      </div>
+                      {active&&<div style={{textAlign:"center",fontSize:13,fontWeight:700,color:t.bg}}>Subtotal: {fF(t.price*qty)}</div>}
+                    </div>
+                  </div>
+                );})}
+              </div>
+              {hasAny&&(<div style={{background:"#fff",border:"2px solid #D4A017",borderRadius:12,padding:"20px 24px",maxWidth:520,margin:"0 auto 24px"}}>
+                <p style={{fontSize:11,letterSpacing:3,color:"#8C7A5C",marginBottom:12,textTransform:"uppercase"}}>Order Summary</p>
+                {sel.map(t=><div key={t.id} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:8}}><span>{t.name} x{qtys[t.id]}</span><span style={{fontWeight:700}}>{fF(t.price*qtys[t.id])}</span></div>)}
+                <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
+                <div style={{display:"flex",justifyContent:"space-between",fontSize:20,fontWeight:900}}><span>TOTAL</span><span style={{color:"#D4A017"}}>{fF(total)}</span></div>
+              </div>)}
+              <div style={{textAlign:"center"}}><button style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:hasAny?"0 6px 16px -4px rgba(212,160,23,0.45)":"none",color:"#171310",border:"none",borderRadius:4,padding:"15px 40px",fontSize:16,fontWeight:800,letterSpacing:1,cursor:hasAny?"pointer":"not-allowed",opacity:hasAny?1:0.4,textTransform:"uppercase"}} disabled={!hasAny} onClick={()=>setStep("checkout")}>Proceed to Checkout</button></div>
+            </>)}
+
+            {step==="checkout"&&(<div style={{maxWidth:480,margin:"0 auto"}}>
+              <div style={{background:"#fff",border:"2px solid #D4A017",borderRadius:12,padding:"20px 24px",marginBottom:24}}>
+                <p style={{fontSize:11,letterSpacing:3,color:"#8C7A5C",marginBottom:12,textTransform:"uppercase"}}>Order Summary</p>
+                {sel.map(t=><div key={t.id} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:8}}><span>{t.name} x{qtys[t.id]}</span><span style={{fontWeight:700}}>{fF(t.price*qtys[t.id])}</span></div>)}
+                <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
+                <div style={{display:"flex",justifyContent:"space-between",fontSize:20,fontWeight:900}}><span>TOTAL</span><span style={{color:"#D4A017"}}>{fF(total)}</span></div>
+              </div>
+              {[["name","Full Name","e.g. Emeka Okafor"],["email","Email Address","your@email.com"],["phone","Phone Number","+234 800 000 0000"]].map(([f,l,p])=>(
+                <div key={f} style={{marginBottom:18}}>
+                  <label style={{display:"block",fontSize:12,letterSpacing:1,color:"#8C7A5C",marginBottom:6,textTransform:"uppercase"}}>{l}</label>
+                  <input style={{width:"100%",background:"#fff",border:"2px solid #E4D8BC",borderRadius:6,padding:"12px 14px",color:"#171310",fontSize:15,outline:"none"}} placeholder={p} value={form[f]} onChange={e=>setForm({...form,[f]:e.target.value})}/>
+                </div>
+              ))}
+              {payError&&<p style={{color:"#CC1B1B",fontSize:13,marginBottom:14,fontWeight:700,lineHeight:1.5}}>{payError}</p>}
+              <button style={{display:"block",width:"100%",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"15px",fontSize:16,fontWeight:800,letterSpacing:1,cursor:paying?"not-allowed":"pointer",opacity:paying?0.6:1,textTransform:"uppercase"}} onClick={pay} disabled={paying}>{paying?"Opening Paystack...":fF(total)+" via Paystack"}</button>
+              <button style={{display:"block",width:"100%",background:"transparent",color:"#8C7A5C",border:"2px solid #E4D8BC",borderRadius:4,padding:"12px",fontSize:14,cursor:"pointer",marginTop:12}} onClick={()=>setStep("tickets")}>Back to Tickets</button>
+            </div>)}
+
+            {step==="success"&&(<div style={{maxWidth:460,margin:"0 auto",textAlign:"center"}}>
+              <div style={{fontSize:68,marginBottom:16}}>🎉</div>
+              <h2 style={{fontSize:40,marginBottom:12,color:"#D4A017"}}>You're In!</h2>
+              <p style={{fontSize:16,color:"#4A4038",lineHeight:1.7,marginBottom:24}}>Tickets for <strong>MC Surface Comedy Junction</strong> confirmed. Check <strong>{form.email}</strong> for your e-ticket.</p>
+              <div style={{background:"#fff",border:"3px dashed #D4A017",borderRadius:12,padding:"24px",marginBottom:24,textAlign:"left"}}>
+                <div style={{display:"flex",justifyContent:"space-between",marginBottom:12,fontWeight:900,fontSize:16}}><span>MC SURFACE</span><span style={{color:"#D4A017"}}>COMEDY JUNCTION</span></div>
+                <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
+                {sel.map(t=><div key={t.id} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:8}}><span>{t.name} x{qtys[t.id]}</span><span style={{fontWeight:700}}>{fF(t.price*qtys[t.id])}</span></div>)}
+                <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
+                <div style={{display:"flex",justifyContent:"space-between",fontWeight:900,fontSize:18,marginBottom:12}}><span>TOTAL</span><span style={{color:"#D4A017"}}>{fF(total)}</span></div>
+                <div style={{background:"#fff8f0",border:"1px solid #D4A017",borderRadius:6,padding:"10px 14px",textAlign:"center"}}>
+                  <p style={{fontSize:11,color:"#8C7A5C",marginBottom:2,textTransform:"uppercase",letterSpacing:1}}>Ticket Reference</p>
+                  <p style={{fontWeight:800,letterSpacing:1,fontSize:15}}>{txRef}</p>
+                </div>
+                <p style={{fontSize:12,color:"#A89B85",textAlign:"center",marginTop:12}}>Present this email at the entrance</p>
+              </div>
+              <button style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"14px 32px",fontSize:15,fontWeight:800,cursor:"pointer",textTransform:"uppercase",letterSpacing:1}} onClick={reset}>Buy More Tickets</button>
+            </div>)}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* SURFACE BLOCK MONDAY */}
+            <div id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center",borderRadius:16,overflow:"hidden",marginBottom:0,scrollMarginTop:90}}>
+          <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
+          <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
+            <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
+            <h2 style={{fontSize:"clamp(36px,7vw,76px)",marginBottom:10,lineHeight:0.9}}>SURFACE BLOCK MONDAY</h2>
+            <p style={{fontSize:18,color:"rgba(255,255,255,0.85)",marginBottom:8,fontWeight:600}}>The biggest Monday nightlife in Abuja</p>
+            <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",marginBottom:8}}>Entertainment &middot; Music &middot; Vibes &middot; Networking &middot; Games</p>
+            <p style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginBottom:4,fontWeight:700}}>🎤 MC Surface &nbsp;&nbsp; 🎧 DJ Emmy</p>
+            <p style={{fontSize:13,color:"rgba(255,255,255,0.6)",marginBottom:200}}>📍 De Fun Villa Garden, Behind Nizamiye Hospital, Abuja</p>
+            <a href="tel:+2348036623078" style={{display:"inline-block",background:"#FFD600",color:"#171310",padding:"16px 36px",borderRadius:4,fontWeight:900,fontSize:17,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>📞 Reserve a Table: +234 803 662 3078</a>
+          </div>
+            </div>
+
+            {fLb!==null&&(
+              <div role="dialog" aria-modal="true" aria-label="Foundation photo viewer" style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.95)",zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",padding:24,touchAction:"pan-y"}} onClick={()=>setFLb(null)}
+                onTouchStart={e=>{touchX.current=e.touches[0].clientX;}}
+                onTouchEnd={e=>{
+                  if(touchX.current===null)return;
+                  const dx=e.changedTouches[0].clientX-touchX.current;
+                  touchX.current=null;
+                  const n=PAST_PHOTOS.length;
+                  if(dx<-50)setFLb(i=>(i+1)%n);
+                  else if(dx>50)setFLb(i=>(i+n-1)%n);
+                }}>
+                <img key={fLb} src={PAST_PHOTOS[fLb].full} alt={"Foundation activity "+(fLb+1)} style={{maxWidth:"100%",maxHeight:"88vh",borderRadius:8,objectFit:"contain",animation:"fadeIn 0.25s ease",userSelect:"none"}} draggable={false} onClick={e=>e.stopPropagation()}/>
+                <button type="button" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setFLb((fLb+PAST_PHOTOS.length-1)%PAST_PHOTOS.length);}} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8249;</button>
+                <button type="button" aria-label="Next photo" onClick={e=>{e.stopPropagation();setFLb((fLb+1)%PAST_PHOTOS.length);}} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8250;</button>
+                <button type="button" aria-label="Close" onClick={()=>setFLb(null)} style={{position:"absolute",top:16,right:20,background:"transparent",border:"none",color:"#fff",fontSize:40,cursor:"pointer",lineHeight:1}}>&times;</button>
+                <span style={{position:"absolute",bottom:18,left:0,right:0,textAlign:"center",color:"#C9BBA3",fontSize:13,letterSpacing:2}}>{fLb+1} / {PAST_PHOTOS.length}</span>
+              </div>
+            )}
+          </div>
           <div className="ap" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,background:"#2A241C",borderRadius:16,padding:20}}>
             <img src={I_ABOUT1} alt="MC Surface" style={{width:"100%",borderRadius:12,objectFit:"cover",height:320}}/>
             <img src={I_ABOUT2} alt="MC Surface" style={{width:"100%",borderRadius:12,objectFit:"cover",height:320,marginTop:28}}/>
@@ -553,198 +763,6 @@ export default function App(){
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* EVENTS: Funtime & Giveaway, Comedy Junction tickets, Surface Block Monday */}
-      <section id="events" style={{padding:"0 24px",background:"#fff"}}>
-        <div style={{maxWidth:1100,margin:"0 auto"}}>
-          {/* Upcoming foundation event */}
-          <div style={{background:"#171310",borderRadius:16,overflow:"hidden",marginBottom:56,border:"2px solid #D4A017"}}>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",alignItems:"stretch"}}>
-              <div style={{background:"#F2EFE6",display:"flex",flexDirection:"column"}}>
-                <a href="/funtime-giveaway-flyer.jpg" target="_blank" rel="noopener noreferrer" style={{display:"block"}}>
-                  <img src="/funtime-giveaway-flyer.jpg" alt="MC Surface Funtime and Giveaway flyer: Friday 25 December, 11AM, Old Karmo Play Ground" loading="lazy" style={{width:"100%",height:"auto",display:"block"}}/>
-                </a>
-                <div style={{padding:"0 14px 16px"}}>
-                  <div style={{borderRadius:12,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
-                    <button type="button" aria-expanded={photosOpen} aria-controls="foundation-photos-panel" onClick={()=>setPhotosOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:12,background:"#171310",border:"none",cursor:"pointer",padding:"18px 20px",textAlign:"left"}}>
-                      <span>
-                        <span style={{display:"block",fontSize:11,letterSpacing:3,color:"#D4A017",fontWeight:700,textTransform:"uppercase",marginBottom:4}}>Foundation in Action</span>
-                        <span style={{display:"block",fontFamily:"Anton,Impact,sans-serif",fontSize:"clamp(22px,3.5vw,28px)",color:"#fff",lineHeight:1.1}}>Past Foundation Pictures</span>
-                        <span style={{display:"block",fontSize:13,color:"#E8B93D",fontWeight:700,marginTop:6}}>{photosOpen?"Click to hide":"Click to view photos"}</span>
-                      </span>
-                      <span aria-hidden="true" style={{fontSize:22,color:"#E8B93D",flexShrink:0,transition:"transform 0.25s",transform:photosOpen?"rotate(180deg)":"none"}}>&#9660;</span>
-                    </button>
-                    {photosOpen&&(
-                      <div id="foundation-photos-panel" style={{padding:14}}>
-                        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))",gap:8}}>
-                          {PAST_PHOTOS.map((photo,i)=>(
-                            <button key={i} type="button" aria-label={"View foundation photo "+(i+1)} onClick={()=>setFLb(i)} style={{padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:8,overflow:"hidden",aspectRatio:"1/1"}}>
-                              <img src={photo.thumb} alt={"Foundation activity "+(i+1)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-              <div style={{padding:"36px 30px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
-                <span style={{alignSelf:"flex-start",background:"#CC1B1B",color:"#fff",fontSize:12,fontWeight:800,letterSpacing:2,textTransform:"uppercase",padding:"6px 12px",borderRadius:4,marginBottom:16}}>Upcoming Foundation Event</span>
-                <h3 style={{fontSize:"clamp(28px,4.5vw,44px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",lineHeight:1.1,marginBottom:14}}>MC Surface <span style={{color:"#E8B93D"}}>Funtime &amp; Giveaway</span></h3>
-                <p style={{fontSize:16,color:"#C9BBA3",lineHeight:1.75,marginBottom:20}}>Come let&rsquo;s celebrate the season! A Christmas day of fun for the children of the community, with games, dancing, lots of gifts and a visit from Santa Claus.</p>
-                <div style={{display:"grid",gap:12,marginBottom:22}}>
-                  {[["📅","Friday, 25 December 2026"],["🕚","11:00 AM"],["📍","Old Karmo Play Ground"]].map(([ic,t])=>(
-                    <div key={t} style={{display:"flex",alignItems:"center",gap:12,color:"#fff",fontSize:17,fontWeight:700}}>
-                      <span style={{fontSize:22}}>{ic}</span>{t}
-                    </div>
-                  ))}
-                </div>
-                <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:24}}>
-                  {["Games","Dance","Lots of Gifts","Santa Claus"].map(t=>(
-                    <span key={t} style={{background:"rgba(212,160,23,0.15)",border:"1px solid #D4A017",color:"#E8B93D",fontSize:13,fontWeight:700,padding:"6px 14px",borderRadius:20}}>{t}</span>
-                  ))}
-                </div>
-                <div style={{background:"rgba(255,255,255,0.06)",borderRadius:10,padding:"16px 18px",marginBottom:22}}>
-                  <p style={{margin:0,fontSize:14,color:"#C9BBA3",lineHeight:1.7}}>Want to support? We welcome donations of food stuff, school items or cash. Please call <a href="tel:+2348038543138" style={{color:"#E8B93D",fontWeight:800}}>08038543138</a>.</p>
-                </div>
-                <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-                  <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate Cash</button>
-                  <a href="tel:+2348038543138" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"11px 28px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase"}}>Call to Donate Items</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Comedy Junction ticket (collapsible) */}
-          <div id="tickets" ref={ticketsRef} style={{marginBottom:56,scrollMarginTop:90,borderRadius:16,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
-            <button type="button" aria-expanded={ticketsOpen} aria-controls="comedy-junction-panel" onClick={()=>setTicketsOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:16,background:"#171310",border:"none",cursor:"pointer",padding:"26px 28px",textAlign:"left"}}>
-              <span>
-                <span style={{display:"block",fontSize:12,letterSpacing:3,color:"#D4A017",fontWeight:700,textTransform:"uppercase",marginBottom:6}}>MC Surface Comedy Junction</span>
-                <span style={{display:"block",fontFamily:"Anton,Impact,sans-serif",fontSize:"clamp(26px,4.5vw,40px)",color:"#fff",lineHeight:1.1}}>Comedy Junction Ticket</span>
-                <span style={{display:"block",fontSize:14,color:"#E8B93D",fontWeight:700,marginTop:8}}>{ticketsOpen?"Click to hide":"Click to view information"}</span>
-              </span>
-              <span aria-hidden="true" style={{fontSize:26,color:"#E8B93D",flexShrink:0,transition:"transform 0.25s",transform:ticketsOpen?"rotate(180deg)":"none"}}>&#9660;</span>
-            </button>
-            {ticketsOpen&&(
-              <div id="comedy-junction-panel" style={{padding:"40px 24px 56px"}}>
-                <div style={{maxWidth:1100,margin:"0 auto"}}>
-          <div style={{borderRadius:16,overflow:"hidden",marginBottom:56}}>
-            <img src={I_FLIER} alt="MC Surface Comedy Junction event flyer" style={{width:"100%",height:"auto",display:"block"}}/>
-          </div>
-
-          <div style={{textAlign:"center",marginBottom:40}}>
-            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Secure Your Spot</p>
-            <h2 style={{fontSize:"clamp(30px,5vw,50px)",marginBottom:8}}>Choose Your Experience</h2>
-            <p style={{color:"#8C7A5C",fontSize:15}}>Mix and match &mdash; select as many packages as you like</p>
-          </div>
-
-          {step==="tickets"&&(<>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:16,marginBottom:32}}>
-              {TICKETS.map(t=>{const qty=qtys[t.id];const active=qty>0;return(
-                <div key={t.id} className="tc" style={{background:"#fff",borderRadius:12,overflow:"hidden",outline:active?"3px solid "+t.bg:"3px solid transparent",transform:active?"translateY(-4px)":"none",boxShadow:active?"0 12px 36px "+t.bg+"44":"0 2px 12px rgba(0,0,0,0.06)",transition:"all 0.2s"}}>
-                  <div style={{background:t.bg,padding:"18px 18px 14px"}}>
-                    <div style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",letterSpacing:3,marginBottom:4}}>{t.name}</div>
-                    <div style={{fontSize:40,fontWeight:900,color:"#fff",lineHeight:1,fontFamily:"Anton,Impact,sans-serif"}}>{fN(t.price)}</div>
-                  </div>
-                  {t.flier&&<img src={t.flier} alt={t.name+" ticket flier"} style={{width:"100%",height:"auto",display:"block"}}/>}
-                  <div style={{padding:"14px 18px 18px"}}>
-                    <ul style={{listStyle:"none",marginBottom:14}}>
-                      {t.perks.map(p=><li key={p} style={{fontSize:13,color:"#4A4038",marginBottom:5,display:"flex",alignItems:"flex-start"}}><span style={{color:t.bg,marginRight:6,fontWeight:900,flexShrink:0}}>&#10003;</span>{p}</li>)}
-                    </ul>
-                    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:14,background:"#F2EADA",borderRadius:8,padding:"9px 0",marginBottom:8}}>
-                      <button style={{width:30,height:30,borderRadius:"50%",border:"2px solid "+t.bg,background:"transparent",fontSize:18,cursor:qty===0?"not-allowed":"pointer",color:t.bg,opacity:qty===0?0.3:1,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}} onClick={()=>chg(t.id,-1)} disabled={qty===0}>&#8722;</button>
-                      <span style={{fontSize:22,fontWeight:900,color:active?t.bg:"#2B241C",minWidth:26,textAlign:"center",fontFamily:"Anton,Impact,sans-serif"}}>{qty}</span>
-                      <button style={{width:30,height:30,borderRadius:"50%",border:"2px solid "+t.bg,background:"transparent",fontSize:18,cursor:"pointer",color:t.bg,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}} onClick={()=>chg(t.id,1)}>&#43;</button>
-                    </div>
-                    {active&&<div style={{textAlign:"center",fontSize:13,fontWeight:700,color:t.bg}}>Subtotal: {fF(t.price*qty)}</div>}
-                  </div>
-                </div>
-              );})}
-            </div>
-            {hasAny&&(<div style={{background:"#fff",border:"2px solid #D4A017",borderRadius:12,padding:"20px 24px",maxWidth:520,margin:"0 auto 24px"}}>
-              <p style={{fontSize:11,letterSpacing:3,color:"#8C7A5C",marginBottom:12,textTransform:"uppercase"}}>Order Summary</p>
-              {sel.map(t=><div key={t.id} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:8}}><span>{t.name} x{qtys[t.id]}</span><span style={{fontWeight:700}}>{fF(t.price*qtys[t.id])}</span></div>)}
-              <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:20,fontWeight:900}}><span>TOTAL</span><span style={{color:"#D4A017"}}>{fF(total)}</span></div>
-            </div>)}
-            <div style={{textAlign:"center"}}><button style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:hasAny?"0 6px 16px -4px rgba(212,160,23,0.45)":"none",color:"#171310",border:"none",borderRadius:4,padding:"15px 40px",fontSize:16,fontWeight:800,letterSpacing:1,cursor:hasAny?"pointer":"not-allowed",opacity:hasAny?1:0.4,textTransform:"uppercase"}} disabled={!hasAny} onClick={()=>setStep("checkout")}>Proceed to Checkout</button></div>
-          </>)}
-
-          {step==="checkout"&&(<div style={{maxWidth:480,margin:"0 auto"}}>
-            <div style={{background:"#fff",border:"2px solid #D4A017",borderRadius:12,padding:"20px 24px",marginBottom:24}}>
-              <p style={{fontSize:11,letterSpacing:3,color:"#8C7A5C",marginBottom:12,textTransform:"uppercase"}}>Order Summary</p>
-              {sel.map(t=><div key={t.id} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:8}}><span>{t.name} x{qtys[t.id]}</span><span style={{fontWeight:700}}>{fF(t.price*qtys[t.id])}</span></div>)}
-              <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:20,fontWeight:900}}><span>TOTAL</span><span style={{color:"#D4A017"}}>{fF(total)}</span></div>
-            </div>
-            {[["name","Full Name","e.g. Emeka Okafor"],["email","Email Address","your@email.com"],["phone","Phone Number","+234 800 000 0000"]].map(([f,l,p])=>(
-              <div key={f} style={{marginBottom:18}}>
-                <label style={{display:"block",fontSize:12,letterSpacing:1,color:"#8C7A5C",marginBottom:6,textTransform:"uppercase"}}>{l}</label>
-                <input style={{width:"100%",background:"#fff",border:"2px solid #E4D8BC",borderRadius:6,padding:"12px 14px",color:"#171310",fontSize:15,outline:"none"}} placeholder={p} value={form[f]} onChange={e=>setForm({...form,[f]:e.target.value})}/>
-              </div>
-            ))}
-            {payError&&<p style={{color:"#CC1B1B",fontSize:13,marginBottom:14,fontWeight:700,lineHeight:1.5}}>{payError}</p>}
-            <button style={{display:"block",width:"100%",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"15px",fontSize:16,fontWeight:800,letterSpacing:1,cursor:paying?"not-allowed":"pointer",opacity:paying?0.6:1,textTransform:"uppercase"}} onClick={pay} disabled={paying}>{paying?"Opening Paystack...":fF(total)+" via Paystack"}</button>
-            <button style={{display:"block",width:"100%",background:"transparent",color:"#8C7A5C",border:"2px solid #E4D8BC",borderRadius:4,padding:"12px",fontSize:14,cursor:"pointer",marginTop:12}} onClick={()=>setStep("tickets")}>Back to Tickets</button>
-          </div>)}
-
-          {step==="success"&&(<div style={{maxWidth:460,margin:"0 auto",textAlign:"center"}}>
-            <div style={{fontSize:68,marginBottom:16}}>🎉</div>
-            <h2 style={{fontSize:40,marginBottom:12,color:"#D4A017"}}>You're In!</h2>
-            <p style={{fontSize:16,color:"#4A4038",lineHeight:1.7,marginBottom:24}}>Tickets for <strong>MC Surface Comedy Junction</strong> confirmed. Check <strong>{form.email}</strong> for your e-ticket.</p>
-            <div style={{background:"#fff",border:"3px dashed #D4A017",borderRadius:12,padding:"24px",marginBottom:24,textAlign:"left"}}>
-              <div style={{display:"flex",justifyContent:"space-between",marginBottom:12,fontWeight:900,fontSize:16}}><span>MC SURFACE</span><span style={{color:"#D4A017"}}>COMEDY JUNCTION</span></div>
-              <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
-              {sel.map(t=><div key={t.id} style={{display:"flex",justifyContent:"space-between",fontSize:15,marginBottom:8}}><span>{t.name} x{qtys[t.id]}</span><span style={{fontWeight:700}}>{fF(t.price*qtys[t.id])}</span></div>)}
-              <div style={{borderTop:"2px dashed #D4A017",margin:"12px 0"}}/>
-              <div style={{display:"flex",justifyContent:"space-between",fontWeight:900,fontSize:18,marginBottom:12}}><span>TOTAL</span><span style={{color:"#D4A017"}}>{fF(total)}</span></div>
-              <div style={{background:"#fff8f0",border:"1px solid #D4A017",borderRadius:6,padding:"10px 14px",textAlign:"center"}}>
-                <p style={{fontSize:11,color:"#8C7A5C",marginBottom:2,textTransform:"uppercase",letterSpacing:1}}>Ticket Reference</p>
-                <p style={{fontWeight:800,letterSpacing:1,fontSize:15}}>{txRef}</p>
-              </div>
-              <p style={{fontSize:12,color:"#A89B85",textAlign:"center",marginTop:12}}>Present this email at the entrance</p>
-            </div>
-            <button style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"14px 32px",fontSize:15,fontWeight:800,cursor:"pointer",textTransform:"uppercase",letterSpacing:1}} onClick={reset}>Buy More Tickets</button>
-          </div>)}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* SURFACE BLOCK MONDAY */}
-          <div id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center",borderRadius:16,overflow:"hidden",marginBottom:0,scrollMarginTop:90}}>
-        <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
-        <div style={{position:"relative",zIndex:2,width:"100%",maxWidth:700,textAlign:"center",color:"#fff",padding:"48px 24px"}}>
-          <p style={{fontSize:12,letterSpacing:4,color:"#FFD600",fontWeight:700,marginBottom:10,textTransform:"uppercase"}}>Every Monday Night</p>
-          <h2 style={{fontSize:"clamp(36px,7vw,76px)",marginBottom:10,lineHeight:0.9}}>SURFACE BLOCK MONDAY</h2>
-          <p style={{fontSize:18,color:"rgba(255,255,255,0.85)",marginBottom:8,fontWeight:600}}>The biggest Monday nightlife in Abuja</p>
-          <p style={{fontSize:15,color:"rgba(255,255,255,0.7)",marginBottom:8}}>Entertainment &middot; Music &middot; Vibes &middot; Networking &middot; Games</p>
-          <p style={{fontSize:14,color:"rgba(255,255,255,0.75)",marginBottom:4,fontWeight:700}}>🎤 MC Surface &nbsp;&nbsp; 🎧 DJ Emmy</p>
-          <p style={{fontSize:13,color:"rgba(255,255,255,0.6)",marginBottom:200}}>📍 De Fun Villa Garden, Behind Nizamiye Hospital, Abuja</p>
-          <a href="tel:+2348036623078" style={{display:"inline-block",background:"#FFD600",color:"#171310",padding:"16px 36px",borderRadius:4,fontWeight:900,fontSize:17,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>📞 Reserve a Table: +234 803 662 3078</a>
-        </div>
-          </div>
-
-          {fLb!==null&&(
-            <div role="dialog" aria-modal="true" aria-label="Foundation photo viewer" style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.95)",zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",padding:24,touchAction:"pan-y"}} onClick={()=>setFLb(null)}
-              onTouchStart={e=>{touchX.current=e.touches[0].clientX;}}
-              onTouchEnd={e=>{
-                if(touchX.current===null)return;
-                const dx=e.changedTouches[0].clientX-touchX.current;
-                touchX.current=null;
-                const n=PAST_PHOTOS.length;
-                if(dx<-50)setFLb(i=>(i+1)%n);
-                else if(dx>50)setFLb(i=>(i+n-1)%n);
-              }}>
-              <img key={fLb} src={PAST_PHOTOS[fLb].full} alt={"Foundation activity "+(fLb+1)} style={{maxWidth:"100%",maxHeight:"88vh",borderRadius:8,objectFit:"contain",animation:"fadeIn 0.25s ease",userSelect:"none"}} draggable={false} onClick={e=>e.stopPropagation()}/>
-              <button type="button" aria-label="Previous photo" onClick={e=>{e.stopPropagation();setFLb((fLb+PAST_PHOTOS.length-1)%PAST_PHOTOS.length);}} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8249;</button>
-              <button type="button" aria-label="Next photo" onClick={e=>{e.stopPropagation();setFLb((fLb+1)%PAST_PHOTOS.length);}} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",fontSize:34,width:48,height:48,borderRadius:"50%",cursor:"pointer",lineHeight:1}}>&#8250;</button>
-              <button type="button" aria-label="Close" onClick={()=>setFLb(null)} style={{position:"absolute",top:16,right:20,background:"transparent",border:"none",color:"#fff",fontSize:40,cursor:"pointer",lineHeight:1}}>&times;</button>
-              <span style={{position:"absolute",bottom:18,left:0,right:0,textAlign:"center",color:"#C9BBA3",fontSize:13,letterSpacing:2}}>{fLb+1} / {PAST_PHOTOS.length}</span>
-            </div>
-          )}
         </div>
       </section>
 
