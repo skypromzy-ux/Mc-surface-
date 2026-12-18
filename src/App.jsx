@@ -406,6 +406,8 @@ export default function App(){
         .at{grid-column:1;grid-row:1;}
         .ap{grid-column:2;grid-row:1;}
         .ae{grid-column:1 / -1;grid-row:2;min-width:0;}
+        @media(max-width:560px){.hb{padding:12px 10px!important;font-size:12px!important;letter-spacing:0.4px!important;}}
+        @media(max-width:380px){.hb{padding:11px 6px!important;font-size:10.5px!important;letter-spacing:0!important;}.hbr{gap:6px!important;}}
         .nb{background:transparent;border:2px solid #D4A017;color:#171310;padding:6px 14px;border-radius:4px;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;cursor:pointer;font-family:inherit;line-height:normal;display:inline-block;transition:background 0.15s;}
         .nb:hover{background:rgba(212,160,23,0.16);}
         @media(max-width:768px){
@@ -522,11 +524,12 @@ export default function App(){
         <div style={{position:"relative",zIndex:2,maxWidth:1100,margin:"0 auto",padding:"0 24px 72px",width:"100%"}}>
           <p style={{fontSize:12,letterSpacing:4,color:"rgba(255,255,255,0.6)",marginBottom:8,fontWeight:600,textTransform:"uppercase"}}>Surface Concept Entertainment</p>
           <h1 style={{fontSize:"clamp(60px,11vw,120px)",color:"#fff",lineHeight:0.88,marginBottom:10}}>MC SURFACE</h1>
-          <p style={{fontSize:"clamp(15px,2.5vw,22px)",color:"#D4A017",fontWeight:700,marginBottom:20,letterSpacing:2,textTransform:"uppercase"}}>Comedian &middot; MC &middot; Entertainer &middot; "Ghetto Prince"</p>
+          <p style={{fontSize:"clamp(15px,2.5vw,22px)",color:"#D4A017",fontWeight:700,marginBottom:20,letterSpacing:2,textTransform:"uppercase"}}>Comedian &middot; MC &middot; Entertainer &middot; Game Expert &middot; Philanthropist</p>
           <p style={{fontSize:17,color:"rgba(255,255,255,0.78)",maxWidth:500,lineHeight:1.7,marginBottom:32}}>EDICHA Matthew, known as MC Surface, is a spontaneous master of the ceremony, stand-up comedian, and games expert from Kogi State, Nigeria.</p>
-          <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-            <a href="#tickets" style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",padding:"14px 32px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase"}}>Buy Tickets</a>
-            <button onClick={()=>setBookStep("service")} style={{background:"rgba(255,255,255,0.12)",color:"#fff",padding:"14px 32px",borderRadius:4,fontWeight:700,fontSize:16,border:"1px solid rgba(255,255,255,0.25)",letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Book Me</button>
+          <div className="hbr" style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+            <a href="#tickets" className="hb" style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",padding:"14px 32px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase"}}>Buy Tickets</a>
+            <button onClick={()=>setBookStep("service")} className="hb" style={{background:"rgba(255,255,255,0.12)",color:"#fff",padding:"14px 32px",borderRadius:4,fontWeight:700,fontSize:16,border:"1px solid rgba(255,255,255,0.25)",letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Book Me</button>
+            <button onClick={()=>setDonateOpen(true)} className="hb" style={{background:"rgba(255,255,255,0.12)",color:"#fff",padding:"14px 32px",borderRadius:4,fontWeight:700,fontSize:16,border:"1px solid rgba(255,255,255,0.25)",letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate to NGO</button>
           </div>
         </div>
       </section>
@@ -618,6 +621,58 @@ export default function App(){
                 <button onClick={()=>setDonateOpen(true)} style={{display:"inline-block",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate to NGO</button>
               </div>
             </div>
+
+            {/* FOUNDATION INFO */}
+            <div id="humanitarian" style={{background:"#fff",borderRadius:16,padding:"48px 28px",marginBottom:56,scrollMarginTop:90}}>
+          <div style={{textAlign:"center",marginBottom:40}}>
+            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Giving Back</p>
+            <h2 style={{fontSize:"clamp(32px,5vw,52px)",marginBottom:16}}>Surface Concept Foundation</h2>
+            <p style={{fontSize:18,color:"#D4A017",fontWeight:700,fontStyle:"italic",marginBottom:20}}>"Restoring Hope. Inspiring Dreams. Transforming Lives."</p>
+            <p style={{fontSize:16,color:"#4A4038",maxWidth:720,margin:"0 auto",lineHeight:1.8}}>Children are the heartbeat of every nation. Surface Concept Foundation is a non-governmental organization dedicated to improving the lives of children by providing support, creating opportunities, and restoring hope where it is needed most.</p>
+            <div style={{display:"flex",gap:36,flexWrap:"wrap",justifyContent:"center",marginTop:32}}>
+              {[["10K+","Lives Touched"],["200+","Communities Reached"],["5+","Years of Impact"]].map(([n,l])=>(
+                <div key={l} style={{borderLeft:"3px solid #D4A017",paddingLeft:14,textAlign:"left"}}>
+                  <div style={{fontSize:30,fontWeight:900,fontFamily:"Anton,Impact,sans-serif",color:"#171310"}}>{n}</div>
+                  <div style={{fontSize:12,color:"#8C7A5C",textTransform:"uppercase",letterSpacing:1}}>{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Vision & Mission */}
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:24,marginBottom:40}}>
+            <div style={{background:"#171310",borderRadius:12,padding:"28px 24px",borderTop:"4px solid #D4A017"}}>
+              <div style={{fontSize:28,marginBottom:12}}>🔭</div>
+              <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:10}}>Our Vision</h3>
+              <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>A Nigeria where every child, regardless of their background, has the opportunity to thrive and fulfill their God-given potential.</p>
+            </div>
+            <div style={{background:"#171310",borderRadius:12,padding:"28px 24px",borderTop:"4px solid #D4A017"}}>
+              <div style={{fontSize:28,marginBottom:12}}>🎯</div>
+              <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:10}}>Our Mission</h3>
+              <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>To restore hope and improve the lives of less privileged children through education, care, mentorship, and sustainable community support.</p>
+            </div>
+          </div>
+
+          {/* What we do */}
+          <div style={{marginBottom:0}}>
+            <h3 style={{fontSize:"clamp(28px,5vw,48px)",fontFamily:"Anton,Impact,sans-serif",marginBottom:24,textAlign:"center",letterSpacing:"-0.5px"}}>What We Do</h3>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16}}>
+              {[
+                {icon:"📚",text:"Supporting children's education through scholarships and learning materials"},
+                {icon:"🍽️",text:"Providing food, clothing, and essential supplies to vulnerable children"},
+                {icon:"❤️",text:"Promoting children's health and well-being across communities"},
+                {icon:"🌟",text:"Organizing mentorship, talent development, and leadership programs"},
+                {icon:"🎉",text:"Creating recreational and educational events that inspire confidence"},
+                {icon:"🤝",text:"Partnering with organizations who share our passion for child development"},
+              ].map((item,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"flex-start",gap:14,background:"#F7F1E4",borderRadius:10,padding:"22px 20px"}}>
+                  <span style={{fontSize:30,flexShrink:0}}>{item.icon}</span>
+                  <p style={{fontSize:16,color:"#2B241C",lineHeight:1.7,margin:0,fontWeight:700}}>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
             {/* Comedy Junction ticket (collapsible) */}
             <div id="tickets" ref={ticketsRef} style={{marginBottom:56,scrollMarginTop:90,borderRadius:16,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
@@ -780,60 +835,6 @@ export default function App(){
                 {s.link&&<a href={s.link} style={{display:"inline-block",marginTop:14,color:"#D4A017",fontWeight:800,fontSize:13,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>{s.linkText}</a>}
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* HUMANITARIAN */}
-      <section id="humanitarian" style={{padding:"88px 24px",background:"#fff"}}>
-        <div style={{maxWidth:1100,margin:"0 auto"}}>
-          <div style={{textAlign:"center",marginBottom:56}}>
-            <p style={{fontSize:12,letterSpacing:4,color:"#D4A017",fontWeight:700,marginBottom:8,textTransform:"uppercase"}}>Giving Back</p>
-            <h2 style={{fontSize:"clamp(32px,5vw,52px)",marginBottom:16}}>Surface Concept Foundation</h2>
-            <p style={{fontSize:18,color:"#D4A017",fontWeight:700,fontStyle:"italic",marginBottom:20}}>"Restoring Hope. Inspiring Dreams. Transforming Lives."</p>
-            <p style={{fontSize:16,color:"#4A4038",maxWidth:720,margin:"0 auto",lineHeight:1.8}}>Children are the heartbeat of every nation. Surface Concept Foundation is a non-governmental organization dedicated to improving the lives of children by providing support, creating opportunities, and restoring hope where it is needed most.</p>
-            <div style={{display:"flex",gap:36,flexWrap:"wrap",justifyContent:"center",marginTop:32}}>
-              {[["10K+","Lives Touched"],["200+","Communities Reached"],["5+","Years of Impact"]].map(([n,l])=>(
-                <div key={l} style={{borderLeft:"3px solid #D4A017",paddingLeft:14,textAlign:"left"}}>
-                  <div style={{fontSize:30,fontWeight:900,fontFamily:"Anton,Impact,sans-serif",color:"#171310"}}>{n}</div>
-                  <div style={{fontSize:12,color:"#8C7A5C",textTransform:"uppercase",letterSpacing:1}}>{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Vision & Mission */}
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:0}}>
-            <div style={{background:"#171310",borderRadius:12,padding:"28px 24px",borderTop:"4px solid #D4A017"}}>
-              <div style={{fontSize:28,marginBottom:12}}>🔭</div>
-              <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:10}}>Our Vision</h3>
-              <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>A Nigeria where every child, regardless of their background, has the opportunity to thrive and fulfill their God-given potential.</p>
-            </div>
-            <div style={{background:"#171310",borderRadius:12,padding:"28px 24px",borderTop:"4px solid #D4A017"}}>
-              <div style={{fontSize:28,marginBottom:12}}>🎯</div>
-              <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:10}}>Our Mission</h3>
-              <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>To restore hope and improve the lives of less privileged children through education, care, mentorship, and sustainable community support.</p>
-            </div>
-          </div>
-
-          {/* What we do */}
-          <div style={{marginBottom:56}}>
-            <h3 style={{fontSize:"clamp(28px,5vw,48px)",fontFamily:"Anton,Impact,sans-serif",marginBottom:24,textAlign:"center",letterSpacing:"-0.5px"}}>What We Do</h3>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16}}>
-              {[
-                {icon:"📚",text:"Supporting children's education through scholarships and learning materials"},
-                {icon:"🍽️",text:"Providing food, clothing, and essential supplies to vulnerable children"},
-                {icon:"❤️",text:"Promoting children's health and well-being across communities"},
-                {icon:"🌟",text:"Organizing mentorship, talent development, and leadership programs"},
-                {icon:"🎉",text:"Creating recreational and educational events that inspire confidence"},
-                {icon:"🤝",text:"Partnering with organizations who share our passion for child development"},
-              ].map((item,i)=>(
-                <div key={i} style={{display:"flex",alignItems:"flex-start",gap:14,background:"#F7F1E4",borderRadius:10,padding:"22px 20px"}}>
-                  <span style={{fontSize:30,flexShrink:0}}>{item.icon}</span>
-                  <p style={{fontSize:16,color:"#2B241C",lineHeight:1.7,margin:0,fontWeight:700}}>{item.text}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
