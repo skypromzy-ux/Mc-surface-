@@ -604,6 +604,16 @@ export default function App(){
               </div>
             </div>
 
+            {/* CTA */}
+            <div id="join-us" style={{background:"#2A241C",borderRadius:16,padding:"40px 32px",textAlign:"center",marginBottom:56,border:"2px solid #D4A017"}}>
+              <h3 style={{fontSize:"clamp(24px,4vw,40px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:12}}>Join Us in Making a Difference</h3>
+              <p style={{fontSize:16,color:"#A89B85",maxWidth:560,margin:"0 auto 28px",lineHeight:1.7}}>When we invest in children today, we invest in a better world tomorrow. Partner with us to give every child a reason to dream, believe, and succeed.</p>
+              <div style={{display:"flex",gap:14,flexWrap:"wrap",justifyContent:"center"}}>
+                <a href="https://wa.me/2348038543138?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20partnering%20with%20the%20Surface%20Concept%20Foundation." target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase"}}>Contact Us</a>
+                <button onClick={()=>setDonateOpen(true)} style={{display:"inline-block",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate</button>
+              </div>
+            </div>
+
             {/* Comedy Junction ticket (collapsible) */}
             <div id="tickets" ref={ticketsRef} style={{marginBottom:56,scrollMarginTop:90,borderRadius:16,overflow:"hidden",border:"2px solid #D4A017",background:"#F7F1E4"}}>
               <button type="button" aria-expanded={ticketsOpen} aria-controls="comedy-junction-panel" onClick={()=>setTicketsOpen(o=>!o)} style={{display:"flex",width:"100%",alignItems:"center",justifyContent:"space-between",gap:16,background:"#2A241C",border:"none",cursor:"pointer",padding:"26px 28px",textAlign:"left"}}>
@@ -700,6 +710,7 @@ export default function App(){
               )}
             </div>
 
+
             {/* SURFACE BLOCK MONDAY */}
             <div id="monday" style={{position:"relative",minHeight:700,backgroundImage:"url("+I_MONDAY+")",backgroundSize:"cover",backgroundPosition:"center top",display:"flex",alignItems:"flex-start",justifyContent:"center",borderRadius:16,overflow:"hidden",marginBottom:0,scrollMarginTop:90}}>
           <div style={{position:"absolute",inset:0,background:"rgba(10,0,20,0.65)"}}/>
@@ -785,7 +796,7 @@ export default function App(){
           </div>
 
           {/* Vision & Mission */}
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:56}}>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:0}}>
             <div style={{background:"#171310",borderRadius:12,padding:"28px 24px",borderTop:"4px solid #D4A017"}}>
               <div style={{fontSize:28,marginBottom:12}}>🔭</div>
               <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:10}}>Our Vision</h3>
@@ -815,16 +826,6 @@ export default function App(){
                   <p style={{fontSize:16,color:"#2B241C",lineHeight:1.7,margin:0,fontWeight:700}}>{item.text}</p>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* CTA */}
-          <div style={{background:"#171310",borderRadius:16,padding:"40px 32px",textAlign:"center"}}>
-            <h3 style={{fontSize:"clamp(24px,4vw,40px)",fontFamily:"Anton,Impact,sans-serif",color:"#fff",marginBottom:12}}>Join Us in Making a Difference</h3>
-            <p style={{fontSize:16,color:"#A89B85",maxWidth:560,margin:"0 auto 28px",lineHeight:1.7}}>When we invest in children today, we invest in a better world tomorrow. Partner with us to give every child a reason to dream, believe, and succeed.</p>
-            <div style={{display:"flex",gap:14,flexWrap:"wrap",justifyContent:"center"}}>
-              <a href="https://wa.me/2348038543138?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20partnering%20with%20the%20Surface%20Concept%20Foundation." target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase"}}>Contact Us</a>
-              <button onClick={()=>setDonateOpen(true)} style={{display:"inline-block",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate</button>
             </div>
           </div>
         </div>
