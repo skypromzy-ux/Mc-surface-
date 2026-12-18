@@ -415,14 +415,19 @@ export default function App(){
           .ap{grid-column:1;grid-row:3;margin-top:32px;}
           .hm{display:none!important;}
         }
-        @media(max-width:1100px){
+        @media(max-width:1180px){
           .hm2{display:none!important;}
         }
-        @media(max-width:480px){
+        @media(max-width:560px){
           .ni{padding:0 12px!important;gap:8px!important;}
           .nl{height:38px!important;}
           .nr{gap:6px!important;}
           .nb{padding:5px 8px;font-size:11.5px;letter-spacing:0.3px;}
+        }
+        @media(max-width:400px){
+          .nl{height:34px!important;}
+          .nr{gap:5px!important;}
+          .nb{padding:5px 7px;font-size:11px;letter-spacing:0.2px;}
         }
         @media(max-width:350px){
           .ni{padding:0 8px!important;gap:6px!important;}
@@ -485,7 +490,7 @@ export default function App(){
                 <input type="number" min="1" style={{width:"100%",background:"#fff",border:"2px solid #E4D8BC",borderRadius:6,padding:"12px 14px",color:"#171310",fontSize:15,outline:"none"}} placeholder="e.g. 5000" value={donateForm.amount} onChange={e=>setDonateForm({...donateForm,amount:e.target.value})}/>
               </div>
               {donateError&&<p style={{color:"#CC1B1B",fontSize:13,marginBottom:14,fontWeight:700,lineHeight:1.5}}>{donateError}</p>}
-              <button style={{display:"block",width:"100%",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"14px",fontSize:15,fontWeight:800,letterSpacing:1,cursor:donating?"not-allowed":"pointer",opacity:donating?0.6:1,textTransform:"uppercase"}} onClick={donate} disabled={donating}>{donating?"Opening Paystack...":"Donate via Paystack"}</button>
+              <button style={{display:"block",width:"100%",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",borderRadius:4,padding:"14px",fontSize:15,fontWeight:800,letterSpacing:1,cursor:donating?"not-allowed":"pointer",opacity:donating?0.6:1,textTransform:"uppercase"}} onClick={donate} disabled={donating}>{donating?"Opening Paystack...":"Donate to NGO via Paystack"}</button>
             </>):(
               <div style={{textAlign:"center",padding:"12px 0"}}>
                 <div style={{fontSize:48,marginBottom:12}}>🙏</div>
@@ -500,13 +505,13 @@ export default function App(){
 
       {/* NAVBAR */}
       <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:"rgba(255,255,255,0.97)",backdropFilter:"blur(12px)",borderBottom:"2px solid #E9DEC4"}}>
-        <div className="ni" style={{maxWidth:1100,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:64,gap:16}}>
+        <div className="ni" style={{maxWidth:1240,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:64,gap:16}}>
           <img className="nl" src={I_LOGO} alt="Surface Concept" style={{height:44,objectFit:"contain",flexShrink:0}}/>
           <div className="nr" style={{display:"flex",gap:14,alignItems:"center",flexWrap:"nowrap"}}>
             {NAV.map(([h,l])=><a key={h} href={h} className="hl hm hm2" style={{fontSize:13,fontWeight:700,letterSpacing:1,color:"#171310",textTransform:"uppercase",whiteSpace:"nowrap"}}>{l}</a>)}
             <button type="button" className="nb" onClick={()=>setBookStep("service")}>Book Me</button>
             <a href="#tickets" className="nb">Buy Tickets</a>
-            <button type="button" className="nb" onClick={()=>setDonateOpen(true)}>Donate</button>
+            <button type="button" className="nb" onClick={()=>setDonateOpen(true)}>Donate to NGO</button>
           </div>
         </div>
       </nav>
@@ -597,7 +602,7 @@ export default function App(){
                     <p style={{margin:0,fontSize:14,color:"#C9BBA3",lineHeight:1.7}}>Want to support? We welcome donations of food stuff, school items or cash. Please call <a href="tel:+2348038543138" style={{color:"#E8B93D",fontWeight:800}}>08038543138</a>.</p>
                   </div>
                   <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-                    <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate Cash</button>
+                    <button onClick={()=>setDonateOpen(true)} style={{background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"13px 30px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate to NGO</button>
                     <a href="tel:+2348038543138" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"11px 28px",borderRadius:4,fontWeight:800,fontSize:15,letterSpacing:1,textTransform:"uppercase"}}>Call to Donate Items</a>
                   </div>
                 </div>
@@ -610,7 +615,7 @@ export default function App(){
               <p style={{fontSize:16,color:"#A89B85",maxWidth:560,margin:"0 auto 28px",lineHeight:1.7}}>When we invest in children today, we invest in a better world tomorrow. Partner with us to give every child a reason to dream, believe, and succeed.</p>
               <div style={{display:"flex",gap:14,flexWrap:"wrap",justifyContent:"center"}}>
                 <a href="https://wa.me/2348038543138?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20partnering%20with%20the%20Surface%20Concept%20Foundation." target="_blank" rel="noopener noreferrer" style={{display:"inline-block",background:"transparent",border:"2px solid #D4A017",color:"#fff",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase"}}>Contact Us</a>
-                <button onClick={()=>setDonateOpen(true)} style={{display:"inline-block",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate</button>
+                <button onClick={()=>setDonateOpen(true)} style={{display:"inline-block",background:"linear-gradient(155deg,#E8B93D,#C0891A)",boxShadow:"0 6px 16px -4px rgba(212,160,23,0.45)",color:"#171310",border:"none",padding:"14px 36px",borderRadius:4,fontWeight:800,fontSize:16,letterSpacing:1,textTransform:"uppercase",cursor:"pointer"}}>Donate to NGO</button>
               </div>
             </div>
 
