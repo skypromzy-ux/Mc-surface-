@@ -771,11 +771,13 @@ export default function App(){
               {emoji:"🌟",title:"Brand Appearances",desc:"Engage your audience with a personality that leaves lasting impressions."},
               {emoji:"🎬",title:"Show Production",desc:"Full-package show production and event packaging from concept to execution."},
               {emoji:"📋",title:"General Event Planning",desc:"End-to-end event planning and coordination for memorable experiences."},
+              {emoji:"🤝",title:"Giving Back to Society",desc:"Through Surface Concept Foundation, we support children and communities with outreach, giveaways and hope where it is needed most.",link:"#humanitarian",linkText:"Visit the Foundation →"},
             ].map(s=>(
               <div key={s.title} className="ch" style={{background:"linear-gradient(155deg,#241F19,#171310)",borderRadius:12,padding:"28px 24px",borderLeft:"4px solid #D4A017",transition:"all 0.2s",boxShadow:"0 10px 28px -6px rgba(0,0,0,0.5)"}}>
                 <div style={{fontSize:32,marginBottom:12}}>{s.emoji}</div>
                 <h3 style={{fontSize:20,fontFamily:"Anton,Impact,sans-serif",marginBottom:8,color:"#fff"}}>{s.title}</h3>
                 <p style={{fontSize:14,color:"#C9BBA3",lineHeight:1.75}}>{s.desc}</p>
+                {s.link&&<a href={s.link} style={{display:"inline-block",marginTop:14,color:"#D4A017",fontWeight:800,fontSize:13,letterSpacing:1,textTransform:"uppercase",textDecoration:"none"}}>{s.linkText}</a>}
               </div>
             ))}
           </div>
